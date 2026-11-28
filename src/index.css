@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #4A1728;
+  --color-maroon-deep: #340E1B;
+  --color-burgundy: #8B263F;
+  --color-gold: #D5AD66;
+  --color-gold-light: #EAD19E;
+  --color-gold-dark: #A67E3B;
+  --color-ivory: #F8F2E8;
+  --color-ivory-soft: #FDFBF7;
+  --color-ivory-warm: #EFE5D3;
+  --color-charcoal: #292321;
+  --color-charcoal-muted: #5A4E4A;
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #292321;
+    background-color: #F8F2E8;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Subtle Vedic Mandala & Ornamental Backdrop Utilities */
+.bg-mandala-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(213, 173, 102, 0.16) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.bg-maroon-radial {
+  background: radial-gradient(circle at top right, #6B2038 0%, #4A1728 55%, #340E1B 100%);
+}
+
+.gold-hairline {
+  border-color: rgba(213, 173, 102, 0.35);
+}
+
+/* Accessible focus ring matching palette */
+*:focus-visible {
+  outline: 2px solid #D5AD66;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

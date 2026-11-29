@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { Phone, MessageCircle, Mail, MapPin, Clock, Info } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { ContactForm } from '../components/ContactForm';
@@ -11,10 +12,12 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 import { usePageSEO } from '../utils/seo';
+import contactSanctuaryImg from '../assets/images/contact-sanctuary.jpg';
 
 export function ContactPage() {
   const { lang } = useLanguage();
   const t = getTranslations(lang);
+  const prefersReducedMotion = useReducedMotion();
 
   usePageSEO({
     title: `${t.nav.contact} | ${t.brand.name}`,
@@ -24,30 +27,76 @@ export function ContactPage() {
 
   return (
     <PageTransition>
-      {/* Header Banner */}
-      <section className="bg-maroon-radial text-ivory py-16 sm:py-20 border-b border-gold/35 relative overflow-hidden">
-        <div className="bg-mandala-pattern absolute inset-0 opacity-25" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      {/* Header Banner with Temple Sanctuary Background */}
+      <section className="relative overflow-hidden bg-maroon-deep text-ivory py-16 sm:py-22 border-b border-gold/40">
+        <div className="absolute inset-0">
+          <img
+            src={contactSanctuaryImg}
+            alt="Serene Hindu temple corridor bathed in golden twilight with glowing brass diyas"
+            className="h-full w-full object-cover object-center opacity-55"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-[#2A0A15]/88 via-[#3B1020]/82 to-[#280914]/92"
+            aria-hidden="true"
+          />
+        </div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center"
+        >
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light mb-3">
             {t.contactPage.eyebrow}
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
             {t.contactPage.title}
           </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-ivory/85 leading-relaxed">
+          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-ivory/88 leading-relaxed">
             {t.contactPage.subtitle}
           </p>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-14 sm:py-20 bg-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Main Content with Soft Sanctuary Background Image & Parchment Scrim */}
+      <section className="relative py-14 sm:py-20 overflow-hidden bg-ivory">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img
+            src={contactSanctuaryImg}
+            alt=""
+            className="h-full w-full object-cover object-bottom opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ivory/92 via-ivory/84 to-ivory/95 backdrop-blur-[1px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Contact Info Column */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl bg-maroon-deep text-ivory border border-gold/45 p-7 sm:p-8 shadow-lg space-y-6">
-                <div>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 space-y-6"
+            >
+              <div className="relative rounded-2xl bg-maroon-deep/96 text-ivory border border-gold/50 p-7 sm:p-8 shadow-xl space-y-6 overflow-hidden">
+                <motion.div
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: [0.15, 0.35, 0.15] }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+                  }
+                  className="pointer-events-none absolute -bottom-12 -right-12 h-48 w-48 rounded-full bg-gold/25 blur-2xl"
+                  aria-hidden="true"
+                />
+
+                <div className="relative">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
                     {t.brand.name}
                   </p>
@@ -59,11 +108,11 @@ export function ContactPage() {
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-1">
+                <div className="relative space-y-4 pt-1">
                   {/* Phone (UAE) */}
                   <a
                     href={getPhoneHref()}
-                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/50 p-4 hover:border-gold transition-colors"
+                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/55 p-4 hover:border-gold transition-colors"
                   >
                     <Phone className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
@@ -81,7 +130,7 @@ export function ContactPage() {
                     href={getWhatsAppHref()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-[#1F7A4D]/85 p-4 hover:bg-[#19653F] transition-colors"
+                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-[#1F7A4D]/90 p-4 hover:bg-[#19653F] transition-colors"
                   >
                     <MessageCircle
                       className="h-5 w-5 text-white shrink-0 mt-0.5"
@@ -100,7 +149,7 @@ export function ContactPage() {
                   {/* India Alternate Number (+91) */}
                   <a
                     href={getIndiaPhoneHref()}
-                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/50 p-4 hover:border-gold transition-colors"
+                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/55 p-4 hover:border-gold transition-colors"
                   >
                     <Phone className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
@@ -116,7 +165,7 @@ export function ContactPage() {
                   {/* Email */}
                   <a
                     href={getEmailHref()}
-                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/50 p-4 hover:border-gold transition-colors"
+                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/55 p-4 hover:border-gold transition-colors"
                   >
                     <Mail className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                     <div className="min-w-0">
@@ -131,7 +180,7 @@ export function ContactPage() {
                 </div>
 
                 {/* Location & Hours */}
-                <div className="pt-4 border-t border-gold/25 space-y-3.5 text-sm text-ivory/85">
+                <div className="relative pt-4 border-t border-gold/25 space-y-3.5 text-sm text-ivory/85">
                   <div className="flex items-start gap-3">
                     <MapPin className="h-4 w-4 text-gold shrink-0 mt-1" aria-hidden="true" />
                     <div>
@@ -149,7 +198,7 @@ export function ContactPage() {
               </div>
 
               {/* Consultation Note */}
-              <div className="rounded-2xl border border-gold/35 bg-ivory-warm/70 p-5 text-xs sm:text-sm text-charcoal-muted flex items-start gap-3">
+              <div className="rounded-2xl border border-gold/40 bg-ivory-soft/95 backdrop-blur-sm p-5 text-xs sm:text-sm text-charcoal-muted flex items-start gap-3 shadow-sm">
                 <Info className="h-5 w-5 text-burgundy shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed">
                   <strong>{t.contactPage.appointmentsTitle}</strong>{' '}
@@ -164,12 +213,18 @@ export function ContactPage() {
                   .
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Contact Form Column */}
-            <div className="lg:col-span-7">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
+            >
               <ContactForm />
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

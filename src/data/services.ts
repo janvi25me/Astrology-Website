@@ -8,6 +8,7 @@ import ganeshPujaImg from '../assets/images/service-ganesh-puja.jpg';
 import navChandiYagyaImg from '../assets/images/service-nav-chandi-yagya.jpg';
 import gruhPraveshImg from '../assets/images/service-gruh-pravesh.jpg';
 import vastuPujaImg from '../assets/images/service-vastu-puja.jpg';
+import officePoojaImg from '../assets/images/service-office-pooja.jpg';
 
 export type ServiceCategory = 'Astrology & Guidance' | 'Pooja & Ceremonies';
 
@@ -308,12 +309,12 @@ const servicesBase: ServiceBase[] = [
     image: ganeshPujaImg,
     featured: false,
     en: {
-      title: 'Ganesh Puja',
+      title: 'Ganpati Pooja',
       categoryLabel: 'Pooja & Ceremonies',
       shortDescription:
         'Auspicious invocation of Lord Ganesha to remove obstacles and bless new ventures, festivals, and family occasions.',
       fullDescription:
-        'Lord Ganesha is revered as Vighnaharta—the remover of obstacles—and is worshipped at the outset of every sacred undertaking. Whether for Ganesh Chaturthi, a new business launch, vehicle blessing, or household peace, Rashmin Pandit performs authentic Ganesh Puja with traditional Sankalpa, Atharvashirsha recitation, and Aarti.',
+        'Lord Ganesha is revered as Vighnaharta—the remover of obstacles—and is worshipped at the outset of every sacred undertaking. Whether for Ganesh Chaturthi, a new business launch, vehicle blessing, or household peace, Rashmin Pandit performs authentic Ganpati Pooja with traditional Sankalpa, Atharvashirsha recitation, and Aarti.',
       highlights: [
         'Traditional Sankalpa, Shodashopachara Puja & Sankatnashan stotras',
         'Ganapati Atharvashirsha chanting and sacred Havan option',
@@ -329,7 +330,7 @@ const servicesBase: ServiceBase[] = [
         'Antique brass Lord Ganesha murti surrounded by orange marigold garlands, hibiscus, modak, and glowing diyas',
     },
     hi: {
-      title: 'गणेश पूजा',
+      title: 'गणपति पूजा (गणेश पूजा)',
       categoryLabel: 'पूजा एवं अनुष्ठान',
       shortDescription:
         'विघ्नों के निवारण तथा नए कार्य, त्योहार व पारिवारिक शुभ अवसरों के आशीर्वाद हेतु श्री गणेश पूजा।',
@@ -408,15 +409,15 @@ const servicesBase: ServiceBase[] = [
     image: gruhPraveshImg,
     featured: true,
     en: {
-      title: 'Gruh Pravesh Puja',
+      title: 'Grah Pravesh Puja',
       categoryLabel: 'Pooja & Ceremonies',
       shortDescription:
         'Traditional Hindu housewarming ceremony to purify and bless your new villa or apartment in Dubai with positive energy.',
       fullDescription:
-        'Stepping into a new home is one of life’s most cherished milestones. Rashmin Pandit conducts complete Gruh Pravesh ceremonies—including Dwar Puja, Kalash Sthapana, Navagraha Shanti, and sacred Havan—welcoming prosperity, peace, and harmony into apartments and villas across Dubai and the UAE.',
+        'Stepping into a new home is one of life’s most cherished milestones. Rashmin Pandit conducts complete Grah Pravesh ceremonies—including Dwar Puja, Kalash Sthapana, Navagraha Shanti, and sacred Havan—welcoming prosperity, peace, and harmony into apartments and villas across Dubai and the UAE.',
       highlights: [
-        'Auspicious Gruh Pravesh Muhurat selection based on Panchang',
-        'Dwar Puja (threshold worship), Kalash Sthapana & Ganapati Puja',
+        'Auspicious Grah Pravesh Muhurat selection based on Panchang',
+        'Dwar Puja (threshold worship), Kalash Sthapana & Ganpati Pooja',
         'Vastu & Navagraha Shanti with Havan (or smokeless alternative where required by building rules)',
         'Warm family guidance for boiling milk and first-entry traditions',
       ],
@@ -499,6 +500,57 @@ const servicesBase: ServiceBase[] = [
         'घर या कार्यालय का साधारण फ्लोर प्लान और दिशा की जानकारी साझा करने से सटीक मार्गदर्शन मिलता है।',
       imageAlt:
         'पीतल का वास्तु पुरुष मंडल, दिशा सूचक यंत्र, तांबे का कलश और प्रज्वलित दीपक',
+    },
+  },
+  {
+    id: 'office-pooja',
+    slug: 'office-pooja',
+    category: 'Pooja & Ceremonies',
+    image: officePoojaImg,
+    featured: true,
+    en: {
+      title: 'Office Pooja',
+      categoryLabel: 'Pooja & Ceremonies',
+      shortDescription:
+        'Auspicious workplace, shop, and corporate opening ceremony invoking clarity, harmony, and steady prosperity.',
+      fullDescription:
+        'Starting a new office, clinic, showroom, or commercial venture in Dubai is a meaningful milestone. Rashmin Pandit conducts dignified Office Pooja ceremonies—featuring Ganpati Sthapana, Kalash Puja, Lakshmi-Kubera invocation, and Vastu Shanti—scheduled at a favorable Shubh Muhurat and adapted cleanly to commercial building guidelines.',
+      highlights: [
+        'Shubh Muhurat selection for office opening, handover, or expansion',
+        'Ganpati Puja, Kalash Sthapana, Navagraha & Lakshmi-Kubera blessings',
+        'Building-friendly, smoke-free ceremonial arrangements for UAE commercial towers',
+        'Warm guidance for business owners, partners, and team members',
+      ],
+      idealFor: [
+        'New offices, retail stores, clinics, and commercial spaces across Dubai & the UAE',
+        'Annual Diwali Chopda Pujan or office milestone blessings',
+      ],
+      preparationNote:
+        'Please let us know your office emirate, building management rules, and preferred morning or afternoon Muhurat window.',
+      imageAlt:
+        'Executive wooden table prepared for Office Pooja with brass Ganesha murti, copper kalash, marigold garlands, and lit diya',
+    },
+    hi: {
+      title: 'ऑफिस पूजा (कार्यालय शुभारंभ)',
+      categoryLabel: 'पूजा एवं अनुष्ठान',
+      shortDescription:
+        'नए कार्यालय, दुकान या व्यावसायिक प्रतिष्ठान के शुभारंभ व सुख-समृद्धि हेतु शुभ ऑफिस पूजा।',
+      fullDescription:
+        'दुबई में नया कार्यालय, शोरूम, क्लिनिक या व्यापार आरंभ करना एक महत्वपूर्ण उपलब्धि है। रश्मिन पंडित जी शुभ मुहूर्त में गणपति स्थापना, कलश पूजन, लक्ष्मी-कुबेर आराधना व वास्तु शांति सहित गरिमामयी ऑफिस पूजा संपन्न कराते हैं—जो कमर्शियल बिल्डिंग नियमों के पूर्ण अनुकूल होती है।',
+      highlights: [
+        'कार्यालय उद्घाटन, हैंडओवर या विस्तार हेतु शुभ मुहूर्त चयन',
+        'गणपति पूजा, कलश स्थापना, नवग्रह एवं लक्ष्मी-कुबेर आशीर्वाद',
+        'UAE के कमर्शियल टावरों के अनुकूल धूम्ररहित (Smoke-free) पूजा व्यवस्था',
+        'व्यापार स्वामियों, साझेदारों व टीम के सदस्यों की सहभागिता सहित विधि',
+      ],
+      idealFor: [
+        'दुबई और संपूर्ण UAE में नए कार्यालय, दुकान, क्लिनिक व व्यावसायिक स्थल',
+        'दीपावली चोपड़ा पूजन एवं वार्षिक व्यवसाय शुभारंभ अवसर',
+      ],
+      preparationNote:
+        'कृपया अपने कार्यालय का क्षेत्र, बिल्डिंग के नियम तथा पसंदीदा समय साझा करें।',
+      imageAlt:
+        'पीतल की श्री गणेश प्रतिमा, तांबे के कलश, गेंदे की माला और दीपक से सजी ऑफिस पूजा वेदी',
     },
   },
 ];

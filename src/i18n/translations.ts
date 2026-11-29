@@ -53,11 +53,35 @@ export const translations = {
       featuredTitle: 'Featured Services',
       featuredSubtitle:
         'Thoughtful Vedic astrology counsel and traditional Hindu religious ceremonies performed with authenticity across Dubai and the UAE.',
-      viewAllServices: 'View All 9 Services',
+      viewAllServices: 'View All 10 Services',
       whyEyebrow: 'Our Commitment',
       whyTitle: 'Why Choose JAHNAVI Astrology',
       whySubtitle:
         'Sincere spiritual guidance grounded in Vedic tradition, personal attention, and respect for families living in the UAE.',
+      journeyEyebrow: 'How We Serve You',
+      journeyTitle: 'A Calm, Structured Path to Every Ritual',
+      journeySubtitle:
+        'Whether booking a private Kundali reading or a full family ceremony in Dubai, every step is guided with clarity and care.',
+      journeySteps: [
+        {
+          roman: '01',
+          title: 'Personal Consultation & Birth Chart Review',
+          description:
+            'Share your intentions, birth details, or ceremony occasion via phone, WhatsApp, or our enquiry form for calm initial guidance.',
+        },
+        {
+          roman: '02',
+          title: 'Shubh Muhurat & Samagri Preparation',
+          description:
+            'We align your date with classical Panchang calculations and provide a clear, itemized Puja Samagri checklist suited to UAE homes or venues.',
+        },
+        {
+          roman: '03',
+          title: 'Authentic Vedic Vidhi & Explanations',
+          description:
+            'Ceremonies and readings are performed with traditional Sanskrit chanting and clear English or Hindi explanations for every family member.',
+        },
+      ],
       whyPillars: [
         {
           title: 'Authentic Vedic Vidhi',
@@ -262,7 +286,7 @@ export const translations = {
       socialNote: 'Social profile links can be added in central site configuration.',
       navigationTitle: 'Navigation',
       servicesTitle: 'Sacred Services',
-      viewAll: 'View All 9 Services →',
+      viewAll: 'View All 10 Services →',
       contactTitle: 'Contact & Enquiries',
       uaePrefix: 'UAE:',
       indiaPrefix: 'India:',
@@ -336,11 +360,35 @@ export const translations = {
       featuredTitle: 'प्रमुख सेवाएं',
       featuredSubtitle:
         'दुबई और संपूर्ण UAE में प्रामाणिकता के साथ वैदिक ज्योतिष परामर्श और पारंपरिक हिंदू धार्मिक अनुष्ठान।',
-      viewAllServices: 'सभी 9 सेवाएं देखें',
+      viewAllServices: 'सभी 10 सेवाएं देखें',
       whyEyebrow: 'हमारी प्रतिबद्धता',
       whyTitle: 'जाह्नवी ज्योतिष क्यों चुनें',
       whySubtitle:
         'वैदिक परंपरा, व्यक्तिगत ध्यान और UAE में रहने वाले परिवारों के प्रति सम्मान पर आधारित सच्चा आध्यात्मिक मार्गदर्शन।',
+      journeyEyebrow: 'सेवा प्रक्रिया',
+      journeyTitle: 'प्रत्येक अनुष्ठान एवं परामर्श की सहज विधि',
+      journeySubtitle:
+        'चाहे व्यक्तिगत कुंडली परामर्श हो या दुबई में पारिवारिक पूजा, हर चरण स्पष्टता और श्रद्धा के साथ संपन्न होता है।',
+      journeySteps: [
+        {
+          roman: '01',
+          title: 'व्यक्तिगत परामर्श एवं कुंडली संवाद',
+          description:
+            'फ़ोन, व्हाट्सएप या संपर्क फ़ॉर्म के माध्यम से अपनी पूजा, जन्म विवरण या प्रश्न साझा करें और उचित मार्गदर्शन प्राप्त करें।',
+        },
+        {
+          roman: '02',
+          title: 'शुभ मुहूर्त एवं पूजा सामग्री सूची',
+          description:
+            'पंचांग के अनुसार शुभ तिथि निर्धारित की जाती है और दुबई के घर या कार्यक्रम स्थल के अनुरूप संपूर्ण सामग्री सूची प्रदान की जाती है।',
+        },
+        {
+          roman: '03',
+          title: 'प्रामाणिक वैदिक विधि एवं सरल व्याख्या',
+          description:
+            'पारंपरिक संस्कृत मंत्रोच्चार के साथ-साथ हिंदी व अंग्रेज़ी में हर विधि का महत्व समझाते हुए अनुष्ठान संपन्न कराया जाता है।',
+        },
+      ],
       whyPillars: [
         {
           title: 'प्रामाणिक वैदिक विधि',
@@ -545,7 +593,7 @@ export const translations = {
       socialNote: 'सोशल मीडिया लिंक मुख्य साइट कॉन्फ़िगरेशन में जोड़े जा सकते हैं।',
       navigationTitle: 'नेविगेशन',
       servicesTitle: 'पावन सेवाएं',
-      viewAll: 'सभी 9 सेवाएं देखें →',
+      viewAll: 'सभी 10 सेवाएं देखें →',
       contactTitle: 'संपर्क एवं पूछताछ',
       uaePrefix: 'UAE:',
       indiaPrefix: 'भारत:',

@@ -1,15 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight,
-  Sparkles,
-  HeartHandshake,
-  Flame,
-  ShieldCheck,
-  Compass,
-  Clock,
-  BookOpen,
-} from 'lucide-react';
+import { ArrowRight, Sparkles, Flame, Clock } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
@@ -26,7 +17,7 @@ import { usePageSEO } from '../utils/seo';
 import marriageMatchingImg from '../assets/images/service-marriage-matching.jpg';
 import gruhPraveshImg from '../assets/images/service-gruh-pravesh.jpg';
 
-const pillarIcons = [BookOpen, HeartHandshake, Compass, ShieldCheck];
+const romanNumerals = ['I', 'II', 'III', 'IV'];
 
 export function HomePage() {
   const { lang } = useLanguage();
@@ -62,46 +53,64 @@ export function HomePage() {
       <HeroSection />
 
       {/* 2. Short Introduction to Rashmin Pandit */}
-      <section className="py-16 sm:py-20 bg-ivory">
+      <section className="py-16 sm:py-22 bg-ivory relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -18 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="relative rounded-3xl bg-maroon-radial p-8 sm:p-10 text-ivory border border-gold/45 shadow-lg overflow-hidden">
-                <div
-                  className="bg-mandala-pattern absolute inset-0 opacity-30"
-                  aria-hidden="true"
-                />
-                <div className="relative space-y-4 text-center sm:text-left">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/50 bg-maroon-deep/70 text-gold">
-                    <Sparkles className="h-6 w-6" aria-hidden="true" />
+              <div className="relative rounded-3xl border border-gold/55 bg-ivory-soft p-2.5 shadow-xl">
+                <div className="relative rounded-[20px] bg-maroon-radial p-8 sm:p-10 text-ivory border border-gold/35 overflow-hidden">
+                  <div
+                    className="bg-mandala-pattern absolute inset-0 opacity-30"
+                    aria-hidden="true"
+                  />
+                  {/* Subtle ambient breathing glow */}
+                  <motion.div
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: [0.2, 0.45, 0.2], scale: [1, 1.06, 1] }
+                    }
+                    transition={
+                      prefersReducedMotion
+                        ? undefined
+                        : { duration: 6, repeat: Infinity, ease: 'easeInOut' }
+                    }
+                    className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-gold/25 blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div className="relative space-y-4 text-center sm:text-left">
+                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/50 bg-maroon-deep/75 text-gold shadow-inner">
+                      <Sparkles className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
+                      {t.home.introCardEyebrow}
+                    </p>
+                    <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+                      {t.brand.practitionerName}
+                    </h2>
+                    <p className="text-sm text-gold-light/90 font-medium">
+                      {t.brand.practitionerRole}
+                    </p>
+                    <div className="h-px w-16 bg-gold/45 mx-auto sm:mx-0" aria-hidden="true" />
+                    <p className="text-sm text-ivory/82 leading-relaxed pt-1">
+                      {t.home.introCardText}
+                    </p>
                   </div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
-                    {t.home.introCardEyebrow}
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
-                    {t.brand.practitionerName}
-                  </h2>
-                  <p className="text-sm text-gold-light/90 font-medium">
-                    {t.brand.practitionerRole}
-                  </p>
-                  <p className="text-sm text-ivory/80 leading-relaxed pt-2">
-                    {t.home.introCardText}
-                  </p>
                 </div>
               </div>
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 space-y-5"
             >
               <SectionHeading
@@ -138,7 +147,7 @@ export function HomePage() {
       </section>
 
       {/* 3. Featured Services */}
-      <section className="py-16 sm:py-20 bg-ivory-warm/55 border-y border-gold/25">
+      <section className="py-16 sm:py-22 bg-ivory-warm/55 border-y border-gold/25">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.home.featuredEyebrow}
@@ -164,8 +173,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose JAHNAVI Astrology */}
-      <section className="py-16 sm:py-20 bg-ivory">
+      {/* 4. Classical Manuscript Pillars: Why Choose JAHNAVI Astrology */}
+      <section className="py-16 sm:py-22 bg-ivory">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.home.whyEyebrow}
@@ -174,39 +183,81 @@ export function HomePage() {
           />
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.home.whyPillars.map((pillar, idx) => {
-              const Icon = pillarIcons[idx] ?? BookOpen;
-              return (
-                <motion.div
-                  key={pillar.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: prefersReducedMotion ? 0 : idx * 0.07,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="rounded-2xl bg-ivory-soft border border-gold/35 p-6 shadow-sm hover:border-gold transition-colors"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-maroon text-gold-light border border-gold/40 mb-5">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-maroon">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-charcoal-muted leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+            {t.home.whyPillars.map((pillar, idx) => (
+              <motion.div
+                key={pillar.title}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : idx * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative rounded-2xl bg-ivory-soft border border-gold/40 p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-gold transition-all"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-serif text-3xl font-semibold text-gold-dark/80 group-hover:text-maroon transition-colors">
+                    {romanNumerals[idx] ?? idx + 1}
+                  </span>
+                  <span className="h-px w-12 bg-gold/45 group-hover:w-16 transition-all duration-300" aria-hidden="true" />
+                </div>
+                <h3 className="font-serif text-xl font-semibold text-maroon">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-charcoal-muted leading-relaxed">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Dedicated Astrology & Marriage Matching Section */}
-      <section className="py-16 sm:py-20 bg-maroon-deep text-ivory relative overflow-hidden">
+      {/* 5. Sacred Process: 3-Step Classic Editorial Journey */}
+      <section className="py-16 sm:py-20 bg-ivory-soft border-t border-gold/25">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={t.home.journeyEyebrow}
+            title={t.home.journeyTitle}
+            subtitle={t.home.journeySubtitle}
+          />
+
+          <div className="relative mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              className="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-gold/45"
+              aria-hidden="true"
+            />
+            {t.home.journeySteps.map((step, idx) => (
+              <motion.div
+                key={step.roman}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : idx * 0.1,
+                }}
+                className="relative flex flex-col items-center text-center px-3"
+              >
+                <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-maroon text-gold-light border-2 border-gold/65 font-serif text-xl font-semibold shadow-md mb-5">
+                  {step.roman}
+                </div>
+                <h3 className="font-serif text-2xl font-semibold text-maroon">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-charcoal-muted leading-relaxed max-w-xs">
+                  {step.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Dedicated Astrology & Marriage Matching Section */}
+      <section className="py-16 sm:py-22 bg-maroon-deep text-ivory relative overflow-hidden">
         <div className="bg-mandala-pattern absolute inset-0 opacity-20" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -246,23 +297,25 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden border border-gold/45 shadow-2xl aspect-[4/3]">
-                <img
-                  src={marriageMatchingImg}
-                  alt="Traditional parchment kundali scrolls tied with sacred mauli thread for marriage matching"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-maroon-deep/75 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-maroon-deep/85 backdrop-blur-sm border border-gold/35 p-4 text-sm text-ivory/90">
-                  <div className="flex items-center gap-2 text-gold-light font-semibold mb-1">
-                    <Clock className="h-4 w-4 text-gold" aria-hidden="true" />
-                    <span>{t.home.astroCardBadge}</span>
+              <div className="relative rounded-t-[140px] rounded-b-3xl border border-gold/45 p-2.5 bg-maroon/40 shadow-2xl">
+                <div className="relative rounded-t-[130px] rounded-b-2xl overflow-hidden aspect-[4/3]">
+                  <img
+                    src={marriageMatchingImg}
+                    alt="Traditional parchment kundali scrolls tied with sacred mauli thread for marriage matching"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-maroon-deep/80 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-maroon-deep/85 backdrop-blur-sm border border-gold/35 p-4 text-sm text-ivory/90">
+                    <div className="flex items-center gap-2 text-gold-light font-semibold mb-1">
+                      <Clock className="h-4 w-4 text-gold" aria-hidden="true" />
+                      <span>{t.home.astroCardBadge}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-ivory/80">{t.home.astroCardNote}</p>
                   </div>
-                  <p className="text-xs sm:text-sm text-ivory/80">{t.home.astroCardNote}</p>
                 </div>
               </div>
             </div>
@@ -270,18 +323,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Religious Ceremonies & Pooja Services Section */}
-      <section className="py-16 sm:py-20 bg-ivory">
+      {/* 7. Religious Ceremonies & Pooja Services Section */}
+      <section className="py-16 sm:py-22 bg-ivory">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <div className="rounded-3xl overflow-hidden border border-gold/40 shadow-lg aspect-[4/3]">
-                <img
-                  src={gruhPraveshImg}
-                  alt="Traditional Hindu Gruh Pravesh doorway with mango leaf toran, brass kalash, and diyas"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
+              <div className="rounded-t-[130px] rounded-b-3xl border border-gold/45 p-2.5 bg-ivory-soft shadow-lg">
+                <div className="rounded-t-[120px] rounded-b-2xl overflow-hidden aspect-[4/3]">
+                  <img
+                    src={gruhPraveshImg}
+                    alt="Traditional Hindu Grah Pravesh doorway with mango leaf toran, brass kalash, and diyas"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
 
@@ -331,7 +386,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Testimonials Preview */}
+      {/* 8. Testimonials Preview */}
       <section className="py-16 sm:py-20 bg-ivory-warm/50 border-t border-gold/25">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -358,10 +413,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. Call To Action Banner */}
+      {/* 9. Call To Action Banner */}
       <CallToAction />
 
-      {/* 9. FAQ Section */}
+      {/* 10. FAQ Section */}
       <section className="py-16 sm:py-20 bg-ivory-warm/40 border-t border-gold/25">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading

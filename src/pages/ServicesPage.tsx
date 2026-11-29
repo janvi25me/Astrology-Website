@@ -3,17 +3,21 @@ import { PageTransition } from '../components/PageTransition';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
 import { CallToAction } from '../components/CallToAction';
-import { servicesData, ServiceCategory } from '../data/services';
-import { siteConfig } from '../config/siteConfig';
+import { getLocalizedServices, ServiceCategory } from '../data/services';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import { usePageSEO } from '../utils/seo';
 
 type FilterOption = 'All' | ServiceCategory;
 
 export function ServicesPage() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const localizedServices = getLocalizedServices(lang);
+
   usePageSEO({
-    title: `Services | ${siteConfig.brand.name} — Vedic Astrology & Pooja in Dubai`,
-    description:
-      'Explore all 9 sacred services by JAHNAVI Astrology & Rashmin Pandit in Dubai: Vedic Astrology, Kundali Milan, Business Guidance, Satyanarayan Katha, Wedding Ceremonies, Ganesh Puja, Nav Chandi Yagya, Gruh Pravesh, and Vastu Puja.',
+    title: `${t.nav.services} | ${t.brand.name}`,
+    description: t.servicesPage.subtitle,
     path: '/services',
   });
 
@@ -21,20 +25,20 @@ export function ServicesPage() {
 
   const filteredServices =
     activeFilter === 'All'
-      ? servicesData
-      : servicesData.filter((s) => s.category === activeFilter);
+      ? localizedServices
+      : localizedServices.filter((s) => s.category === activeFilter);
 
   const filterTabs: { label: string; value: FilterOption; count: number }[] = [
-    { label: 'All Services', value: 'All', count: servicesData.length },
+    { label: t.servicesPage.allLabel, value: 'All', count: localizedServices.length },
     {
-      label: 'Astrology & Guidance',
+      label: t.servicesPage.astrologyLabel,
       value: 'Astrology & Guidance',
-      count: servicesData.filter((s) => s.category === 'Astrology & Guidance').length,
+      count: localizedServices.filter((s) => s.category === 'Astrology & Guidance').length,
     },
     {
-      label: 'Pooja & Ceremonies',
+      label: t.servicesPage.poojaLabel,
       value: 'Pooja & Ceremonies',
-      count: servicesData.filter((s) => s.category === 'Pooja & Ceremonies').length,
+      count: localizedServices.filter((s) => s.category === 'Pooja & Ceremonies').length,
     },
   ];
 
@@ -45,14 +49,13 @@ export function ServicesPage() {
         <div className="bg-mandala-pattern absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light mb-3">
-            Our Sacred Offerings
+            {t.servicesPage.eyebrow}
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
-            Vedic Astrology &amp; Hindu Pooja Services
+            {t.servicesPage.title}
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-ivory/85 leading-relaxed">
-            Comprehensive spiritual consultations and ceremonial services conducted by{' '}
-            {siteConfig.brand.practitionerName} across Dubai and the United Arab Emirates.
+            {t.servicesPage.subtitle}
           </p>
         </div>
       </section>
@@ -62,7 +65,7 @@ export function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-10">
             <SectionHeading
-              title="Browse Our Services"
+              title={t.servicesPage.browseTitle}
               align="left"
               className="mb-0"
             />
@@ -102,10 +105,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <CallToAction
-        title="Need Help Selecting the Right Puja or Muhurat?"
-        description="Speak directly with Rashmin Pandit to discuss your family’s ceremony requirements, auspicious dates, or personal Vedic astrology consultation."
-      />
+      <CallToAction title={t.servicesPage.ctaTitle} description={t.servicesPage.ctaDesc} />
     </PageTransition>
   );
 }

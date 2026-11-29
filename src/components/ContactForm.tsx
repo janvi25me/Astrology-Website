@@ -9,13 +9,15 @@ import {
   Mail,
   Info,
 } from 'lucide-react';
-import { servicesData } from '../data/services';
+import { getLocalizedServices } from '../data/services';
 import {
   submitEnquiry,
   EnquiryPayload,
   EnquiryResult,
 } from '../services/enquiryService';
 import { getWhatsAppHref, getEmailHref, siteConfig } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
 interface FormErrors {
   fullName?: string;
@@ -25,20 +27,23 @@ interface FormErrors {
   message?: string;
 }
 
-const serviceOptions = [
-  ...servicesData.map((s) => s.title),
-  'General Enquiry / Muhurat Guidance',
-];
-
 export function ContactForm() {
   const [searchParams] = useSearchParams();
   const preselectedService = searchParams.get('service') ?? '';
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const localizedServices = getLocalizedServices(lang);
+
+  const serviceOptions = [
+    ...localizedServices.map((s) => s.title),
+    t.contactForm.generalOption,
+  ];
 
   const [form, setForm] = useState<EnquiryPayload>({
     fullName: '',
     email: '',
     phone: '',
-    service: serviceOptions.includes(preselectedService) ? preselectedService : '',
+    service: preselectedService || '',
     preferredDate: '',
     message: '',
   });
@@ -49,7 +54,7 @@ export function ContactForm() {
   const [result, setResult] = useState<EnquiryResult | null>(null);
 
   useEffect(() => {
-    if (preselectedService && serviceOptions.includes(preselectedService)) {
+    if (preselectedService) {
       setForm((prev) => ({ ...prev, service: preselectedService }));
     }
   }, [preselectedService]);
@@ -57,21 +62,21 @@ export function ContactForm() {
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
     if (!form.fullName.trim() || form.fullName.trim().length < 2) {
-      nextErrors.fullName = 'Please enter your full name.';
+      nextErrors.fullName = t.contactForm.errors.fullName;
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!form.email.trim() || !emailPattern.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
+      nextErrors.email = t.contactForm.errors.email;
     }
     const cleanedPhone = form.phone.replace(/[\s()-]/g, '');
     if (!cleanedPhone || !/^\+?\d{7,15}$/.test(cleanedPhone)) {
-      nextErrors.phone = 'Please enter a valid UAE or international phone number.';
+      nextErrors.phone = t.contactForm.errors.phone;
     }
     if (!form.service) {
-      nextErrors.service = 'Please select a service.';
+      nextErrors.service = t.contactForm.errors.service;
     }
     if (!form.message.trim() || form.message.trim().length < 10) {
-      nextErrors.message = 'Please share a short message (at least 10 characters).';
+      nextErrors.message = t.contactForm.errors.message;
     }
     return nextErrors;
   };
@@ -146,10 +151,12 @@ export function ContactForm() {
           )}
           <div>
             <h3 className="font-serif text-2xl font-semibold text-maroon">
-              {isPreview ? 'Enquiry Prepared — Choose Direct Delivery' : 'Enquiry Submitted'}
+              {isPreview
+                ? t.contactForm.previewResultTitle
+                : t.contactForm.submittedResultTitle}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-charcoal-muted leading-relaxed">
-              {result.message}
+              {isPreview ? t.contactForm.previewMessage : t.contactForm.submittedMessage}
             </p>
             {result.status === 'submitted' && result.referenceId && (
               <p className="mt-2 text-xs font-medium text-burgundy">
@@ -161,18 +168,18 @@ export function ContactForm() {
 
         <div className="mt-6 rounded-xl bg-ivory-warm/70 border border-gold/30 p-4 text-xs sm:text-sm text-charcoal space-y-1">
           <p>
-            <strong>Name:</strong> {form.fullName}
+            <strong>{t.contactForm.fullName}:</strong> {form.fullName}
           </p>
           <p>
-            <strong>Service:</strong> {form.service}
+            <strong>{t.contactForm.selectService}:</strong> {form.service}
           </p>
           {form.preferredDate && (
             <p>
-              <strong>Preferred Date:</strong> {form.preferredDate}
+              <strong>{t.contactForm.preferredDate}:</strong> {form.preferredDate}
             </p>
           )}
           <p>
-            <strong>Phone:</strong> {form.phone}
+            <strong>{t.contactForm.phone}:</strong> {form.phone}
           </p>
         </div>
 
@@ -184,7 +191,7 @@ export function ContactForm() {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F7A4D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#19653F] transition-colors"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Send via WhatsApp</span>
+            <span>{t.contactForm.sendWhatsapp}</span>
           </a>
 
           <a
@@ -194,7 +201,7 @@ export function ContactForm() {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-6 py-3 text-sm font-semibold text-ivory border border-gold/40 hover:bg-burgundy transition-colors"
           >
             <Mail className="h-4 w-4 text-gold-light" aria-hidden="true" />
-            <span>Open in Email App</span>
+            <span>{t.contactForm.openEmailApp}</span>
           </a>
 
           <button
@@ -202,7 +209,7 @@ export function ContactForm() {
             onClick={handleReset}
             className="inline-flex items-center justify-center rounded-full border border-gold/50 px-5 py-3 text-sm font-medium text-maroon hover:bg-ivory-warm transition-colors"
           >
-            Edit or New Enquiry
+            {t.contactForm.editNew}
           </button>
         </div>
       </div>
@@ -217,12 +224,9 @@ export function ContactForm() {
     >
       <div>
         <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-maroon">
-          Send an Enquiry
+          {t.contactForm.heading}
         </h3>
-        <p className="mt-1.5 text-sm text-charcoal-muted">
-          Share your service interest and preferred dates. We welcome enquiries from across
-          Dubai and the UAE.
-        </p>
+        <p className="mt-1.5 text-sm text-charcoal-muted">{t.contactForm.subheading}</p>
       </div>
 
       {submitError && (
@@ -242,7 +246,7 @@ export function ContactForm() {
             htmlFor="fullName"
             className="block text-sm font-medium text-charcoal mb-1.5"
           >
-            Full Name <span className="text-burgundy">*</span>
+            {t.contactForm.fullName} <span className="text-burgundy">*</span>
           </label>
           <input
             id="fullName"
@@ -254,7 +258,7 @@ export function ContactForm() {
               setForm((prev) => ({ ...prev, fullName: e.target.value }));
               if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
             }}
-            placeholder="Your full name"
+            placeholder={t.contactForm.fullNamePlaceholder}
             className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/50 focus:border-maroon focus:outline-none ${
               errors.fullName ? 'border-red-500' : 'border-gold/40'
             }`}
@@ -270,7 +274,7 @@ export function ContactForm() {
             htmlFor="email"
             className="block text-sm font-medium text-charcoal mb-1.5"
           >
-            Email Address <span className="text-burgundy">*</span>
+            {t.contactForm.email} <span className="text-burgundy">*</span>
           </label>
           <input
             id="email"
@@ -282,7 +286,7 @@ export function ContactForm() {
               setForm((prev) => ({ ...prev, email: e.target.value }));
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
             }}
-            placeholder="you@example.com"
+            placeholder={t.contactForm.emailPlaceholder}
             className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/50 focus:border-maroon focus:outline-none ${
               errors.email ? 'border-red-500' : 'border-gold/40'
             }`}
@@ -296,7 +300,7 @@ export function ContactForm() {
             htmlFor="phone"
             className="block text-sm font-medium text-charcoal mb-1.5"
           >
-            Phone Number <span className="text-burgundy">*</span>
+            {t.contactForm.phone} <span className="text-burgundy">*</span>
           </label>
           <input
             id="phone"
@@ -308,7 +312,7 @@ export function ContactForm() {
               setForm((prev) => ({ ...prev, phone: e.target.value }));
               if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
             }}
-            placeholder="+971 5X XXX XXXX"
+            placeholder={t.contactForm.phonePlaceholder}
             className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/50 focus:border-maroon focus:outline-none ${
               errors.phone ? 'border-red-500' : 'border-gold/40'
             }`}
@@ -322,7 +326,10 @@ export function ContactForm() {
             htmlFor="preferredDate"
             className="block text-sm font-medium text-charcoal mb-1.5"
           >
-            Preferred Date <span className="text-charcoal-muted font-normal">(Optional)</span>
+            {t.contactForm.preferredDate}{' '}
+            <span className="text-charcoal-muted font-normal">
+              {t.contactForm.optional}
+            </span>
           </label>
           <input
             id="preferredDate"
@@ -343,7 +350,7 @@ export function ContactForm() {
           htmlFor="service"
           className="block text-sm font-medium text-charcoal mb-1.5"
         >
-          Select Service <span className="text-burgundy">*</span>
+          {t.contactForm.selectService} <span className="text-burgundy">*</span>
         </label>
         <select
           id="service"
@@ -358,7 +365,10 @@ export function ContactForm() {
             errors.service ? 'border-red-500' : 'border-gold/40'
           }`}
         >
-          <option value="">-- Choose a consultation or pooja service --</option>
+          <option value="">{t.contactForm.chooseService}</option>
+          {!serviceOptions.includes(form.service) && form.service && (
+            <option value={form.service}>{form.service}</option>
+          )}
           {serviceOptions.map((title) => (
             <option key={title} value={title}>
               {title}
@@ -374,7 +384,7 @@ export function ContactForm() {
           htmlFor="message"
           className="block text-sm font-medium text-charcoal mb-1.5"
         >
-          Message <span className="text-burgundy">*</span>
+          {t.contactForm.message} <span className="text-burgundy">*</span>
         </label>
         <textarea
           id="message"
@@ -386,7 +396,7 @@ export function ContactForm() {
             setForm((prev) => ({ ...prev, message: e.target.value }));
             if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
           }}
-          placeholder="Share your location in Dubai/UAE, ceremony details, or questions for Rashmin Pandit..."
+          placeholder={t.contactForm.messagePlaceholder}
           className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/50 focus:border-maroon focus:outline-none ${
             errors.message ? 'border-red-500' : 'border-gold/40'
           }`}
@@ -403,19 +413,17 @@ export function ContactForm() {
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Validating Enquiry...</span>
+              <span>{t.contactForm.submittingBtn}</span>
             </>
           ) : (
             <>
               <Send className="h-4 w-4 text-gold-light" aria-hidden="true" />
-              <span>Submit Enquiry</span>
+              <span>{t.contactForm.submitBtn}</span>
             </>
           )}
         </button>
 
-        <p className="text-xs text-charcoal-muted">
-          Frontend preview mode &mdash; ready for Cloudflare Worker + Resend/Brevo API.
-        </p>
+        <p className="text-xs text-charcoal-muted">{t.contactForm.previewHint}</p>
       </div>
     </form>
   );

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { ServiceItem } from '../data/services';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
 interface ServiceCardProps {
   service: ServiceItem;
@@ -10,6 +12,8 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
 
   return (
     <motion.article
@@ -27,7 +31,7 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
       <Link
         to={`/services/${service.slug}`}
         className="relative aspect-[4/3] w-full overflow-hidden bg-maroon-deep block"
-        aria-label={`Read more about ${service.title}`}
+        aria-label={`${t.servicesPage.learnMore}: ${service.title}`}
       >
         <img
           src={service.image}
@@ -40,7 +44,7 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
           aria-hidden="true"
         />
         <span className="absolute top-3.5 left-3.5 rounded-full bg-maroon-deep/85 backdrop-blur-sm border border-gold/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-light">
-          {service.category}
+          {service.categoryLabel}
         </span>
       </Link>
 
@@ -60,7 +64,7 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             to={`/services/${service.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy hover:text-maroon transition-colors"
           >
-            <span>Learn More</span>
+            <span>{t.servicesPage.learnMore}</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -72,7 +76,7 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             className="inline-flex items-center gap-1.5 rounded-full bg-maroon px-4 py-2 text-xs font-semibold text-ivory border border-gold/40 hover:bg-burgundy transition-colors"
           >
             <CalendarCheck className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
-            <span>Book Now</span>
+            <span>{t.servicesPage.bookNow}</span>
           </Link>
         </div>
       </div>

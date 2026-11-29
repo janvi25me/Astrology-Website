@@ -3,14 +3,20 @@ import { PageTransition } from '../components/PageTransition';
 import { SectionHeading } from '../components/SectionHeading';
 import { TestimonialCard } from '../components/TestimonialCard';
 import { CallToAction } from '../components/CallToAction';
-import { testimonialsData } from '../data/testimonials';
+import { getLocalizedTestimonials } from '../data/testimonials';
 import { siteConfig } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import { usePageSEO } from '../utils/seo';
 
 export function TestimonialsPage() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const localizedTestimonials = getLocalizedTestimonials(lang);
+
   usePageSEO({
-    title: `Testimonials | ${siteConfig.brand.name}`,
-    description: `Client testimonials section and Google Reviews integration for ${siteConfig.brand.name} by ${siteConfig.brand.practitionerName} in Dubai, UAE.`,
+    title: `${t.nav.testimonials} | ${t.brand.name}`,
+    description: t.testimonialsPage.subtitle,
     path: '/testimonials',
   });
 
@@ -23,14 +29,13 @@ export function TestimonialsPage() {
         <div className="bg-mandala-pattern absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light mb-3">
-            Words from Families &amp; Clients
+            {t.testimonialsPage.eyebrow}
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
-            Client Testimonials
+            {t.testimonialsPage.title}
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-ivory/85 leading-relaxed">
-            Reflections and experiences from individuals and families guided by{' '}
-            {siteConfig.brand.practitionerName} across Dubai and the UAE.
+            {t.testimonialsPage.subtitle}
           </p>
         </div>
       </section>
@@ -43,13 +48,10 @@ export function TestimonialsPage() {
               <Info className="h-6 w-6 text-burgundy shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <h2 className="font-serif text-xl sm:text-2xl font-semibold text-maroon">
-                  Verified Client Reviews Only
+                  {t.testimonialsPage.verifiedTitle}
                 </h2>
                 <p className="mt-1.5 text-sm sm:text-base text-charcoal-muted leading-relaxed">
-                  To uphold complete honesty and trust, {siteConfig.brand.name} does not
-                  publish fabricated reviews or invented client names. The cards below are
-                  clearly marked sample placeholders ready to be replaced with verified
-                  client feedback and a live Google Reviews link.
+                  {t.testimonialsPage.verifiedDesc}
                 </p>
               </div>
             </div>
@@ -63,26 +65,26 @@ export function TestimonialsPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-maroon px-6 py-3 text-sm font-semibold text-ivory border border-gold/45 hover:bg-burgundy transition-colors"
                 >
                   <Star className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
-                  <span>View Google Reviews</span>
+                  <span>{t.testimonialsPage.viewGoogleReviews}</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
                 <div className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-ivory-soft px-5 py-3 text-xs sm:text-sm font-medium text-maroon">
                   <Star className="h-4 w-4 text-gold-dark" aria-hidden="true" />
-                  <span>Google Reviews Link: Ready in siteConfig.ts</span>
+                  <span>{t.testimonialsPage.googlePending}</span>
                 </div>
               )}
             </div>
           </div>
 
           <SectionHeading
-            eyebrow="Sample Layout"
-            title="Client Feedback Cards"
-            subtitle="Each card includes a 5-star visual rating element and space for the client's name, service received, and Emirate."
+            eyebrow={t.testimonialsPage.sampleEyebrow}
+            title={t.testimonialsPage.sampleTitle}
+            subtitle={t.testimonialsPage.sampleSubtitle}
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
-            {testimonialsData.map((item, idx) => (
+            {localizedTestimonials.map((item, idx) => (
               <TestimonialCard key={item.id} testimonial={item} index={idx} />
             ))}
           </div>
@@ -90,8 +92,8 @@ export function TestimonialsPage() {
       </section>
 
       <CallToAction
-        title="Would You Like to Enquire About a Consultation or Pooja?"
-        description="Reach out to Rashmin Pandit for Vedic astrology readings, Kundali matching, or Hindu ceremonies tailored to your family in Dubai and the UAE."
+        title={t.testimonialsPage.ctaTitle}
+        description={t.testimonialsPage.ctaDesc}
       />
     </PageTransition>
   );

@@ -14,33 +14,19 @@ import { PageTransition } from '../components/PageTransition';
 import { SectionHeading } from '../components/SectionHeading';
 import { CallToAction } from '../components/CallToAction';
 import { siteConfig, getPhoneHref, getWhatsAppHref } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import { usePageSEO } from '../utils/seo';
 
-const principles = [
-  {
-    icon: BookOpen,
-    title: 'Faithful to Vedic Tradition',
-    description:
-      'Consultations and rituals follow traditional Panchang, Jyotish Shastra, and Sanskrit scriptural procedures without shortcuts.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Respectful & Accessible Explanations',
-    description:
-      'Every mantra, ritual gesture, and planetary reading is explained clearly so elders and younger family members alike feel included.',
-  },
-  {
-    icon: Compass,
-    title: 'Harmonious Living in the UAE',
-    description:
-      'Thoughtful guidance adapted respectfully to life in Dubai and the UAE—including apartment-friendly pooja arrangements and modern work schedules.',
-  },
-];
+const principleIcons = [BookOpen, HeartHandshake, Compass];
 
 export function AboutPage() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
   usePageSEO({
-    title: `About ${siteConfig.brand.practitionerName} | ${siteConfig.brand.name}`,
-    description: `Learn about ${siteConfig.brand.name} and ${siteConfig.brand.practitionerName}—offering authentic Vedic astrology consultations and Hindu religious ceremonies across Dubai and the UAE.`,
+    title: `${t.about.eyebrow} — ${t.brand.practitionerName} | ${t.brand.name}`,
+    description: t.about.subtitle,
     path: '/about',
   });
 
@@ -53,14 +39,13 @@ export function AboutPage() {
         <div className="bg-mandala-pattern absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light mb-3">
-            About Us
+            {t.about.eyebrow}
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-ivory">
-            {siteConfig.brand.name} &amp; {siteConfig.brand.practitionerName}
+            {t.about.title}
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-ivory/85 leading-relaxed">
-            {siteConfig.brand.category} &mdash; thoughtfully serving families and
-            businesses in Dubai and across the United Arab Emirates.
+            {t.about.subtitle}
           </p>
         </div>
       </section>
@@ -88,15 +73,13 @@ export function AboutPage() {
                       <UserCheck className="h-10 w-10" aria-hidden="true" />
                     </div>
                     <p className="font-serif text-2xl sm:text-3xl font-semibold text-ivory">
-                      {siteConfig.brand.practitionerName}
+                      {t.brand.practitionerName}
                     </p>
                     <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-                      {siteConfig.brand.practitionerRole}
+                      {t.brand.practitionerRole}
                     </p>
                     <div className="mt-6 rounded-xl border border-gold/35 bg-maroon-deep/70 px-4 py-3 text-xs text-ivory/80 max-w-xs">
-                      <strong>Portrait Placeholder:</strong> Replace this frame with an
-                      official photograph of {siteConfig.brand.practitionerName} when
-                      provided.
+                      <strong>{t.about.portraitLabel}</strong> {t.about.portraitNote}
                     </div>
                   </div>
                 </div>
@@ -112,35 +95,27 @@ export function AboutPage() {
               className="lg:col-span-7 space-y-5"
             >
               <SectionHeading
-                eyebrow="Practitioner Profile"
-                title={`Namaste from ${siteConfig.brand.practitionerName}`}
+                eyebrow={t.about.profileEyebrow}
+                title={t.about.profileTitle}
                 align="left"
               />
 
               <p className="text-base sm:text-[1.05rem] text-charcoal-muted leading-relaxed">
-                <strong className="text-maroon font-semibold">{siteConfig.brand.name}</strong>{' '}
-                was established to offer residents across Dubai and the UAE a trusted,
-                dignified space for traditional Vedic Astrology, Kundali Milan, and sacred
-                Hindu religious ceremonies.
+                <strong className="text-maroon font-semibold">{t.brand.name}</strong>{' '}
+                {t.about.bio1}
               </p>
 
               <p className="text-base text-charcoal-muted leading-relaxed">
-                Whether guiding individuals through important life decisions via birth-chart
-                analysis or leading a family’s Gruh Pravesh, Satyanarayan Katha, Ganesh Puja,
-                Nav Chandi Yagya, or wedding ceremony, {siteConfig.brand.practitionerName}{' '}
-                brings devotion, patience, and clarity to every occasion.
+                {t.about.bio2}
               </p>
 
               <div className="rounded-2xl border border-gold/40 bg-ivory-warm/70 p-5 text-sm text-charcoal space-y-2">
                 <p className="font-semibold text-maroon flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                  <span>Editable Profile Section</span>
+                  <span>{t.about.editableBoxTitle}</span>
                 </p>
                 <p className="text-charcoal-muted leading-relaxed">
-                  Personal lineage, academic background, spiritual training, and regional
-                  language preferences for {siteConfig.brand.practitionerName} can be
-                  added directly here once confirmed—keeping every detail accurate and
-                  authentic.
+                  {t.about.editableBoxText}
                 </p>
               </div>
 
@@ -149,7 +124,7 @@ export function AboutPage() {
                   to="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-maroon px-6 py-3 text-sm font-semibold text-ivory border border-gold/40 hover:bg-burgundy transition-colors"
                 >
-                  <span>Contact {siteConfig.brand.practitionerName}</span>
+                  <span>{t.about.contactCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
@@ -159,14 +134,16 @@ export function AboutPage() {
                   className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-ivory-soft px-5 py-3 text-sm font-semibold text-maroon hover:bg-ivory-warm transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-[#1F7A4D]" aria-hidden="true" />
-                  <span>WhatsApp</span>
+                  <span>{t.nav.whatsapp}</span>
                 </a>
                 <a
                   href={getPhoneHref()}
                   className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-ivory-soft px-5 py-3 text-sm font-semibold text-maroon hover:bg-ivory-warm transition-colors"
                 >
                   <Phone className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                  <span>Call {siteConfig.contact.phone.display}</span>
+                  <span>
+                    {t.cta.callPrefix} {siteConfig.contact.phone.display}
+                  </span>
                 </a>
               </div>
             </motion.div>
@@ -178,14 +155,14 @@ export function AboutPage() {
       <section className="py-16 sm:py-20 bg-ivory-warm/50 border-y border-gold/25">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Our Philosophy"
-            title="Philosophy, Vedic Traditions & Personal Care"
-            subtitle="Astrology and sacred rituals are meant to illuminate, steady, and uplift—offering peaceful beginnings for every stage of life."
+            eyebrow={t.about.philosophyEyebrow}
+            title={t.about.philosophyTitle}
+            subtitle={t.about.philosophySubtitle}
           />
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
-            {principles.map((item, idx) => {
-              const Icon = item.icon;
+            {t.about.principles.map((item, idx) => {
+              const Icon = principleIcons[idx] ?? BookOpen;
               return (
                 <motion.div
                   key={item.title}
@@ -211,10 +188,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <CallToAction
-        title={`Connect with ${siteConfig.brand.practitionerName} in Dubai`}
-        description="Whether you wish to schedule a personal Kundali reading, Marriage Matching review, or an upcoming family pooja in the UAE, we are honored to assist."
-      />
+      <CallToAction title={t.about.ctaTitle} description={t.about.ctaDesc} />
     </PageTransition>
   );
 }

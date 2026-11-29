@@ -2,17 +2,21 @@ import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, CalendarCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { siteConfig, getPhoneHref, getWhatsAppHref } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
 interface CallToActionProps {
   title?: string;
   description?: string;
 }
 
-export function CallToAction({
-  title = 'Seek Auspicious Guidance for Your Family or Venture',
-  description = `Connect with ${siteConfig.brand.practitionerName} at ${siteConfig.brand.name} for private Vedic Astrology consultations, Kundali Milan, or traditional Hindu Pooja ceremonies across Dubai and the UAE.`,
-}: CallToActionProps) {
+export function CallToAction({ title, description }: CallToActionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
+  const heading = title ?? t.cta.defaultTitle;
+  const desc = description ?? t.cta.defaultDesc;
 
   return (
     <section className="py-16 sm:py-20">
@@ -27,13 +31,13 @@ export function CallToAction({
           <div className="bg-mandala-pattern absolute inset-0 opacity-30" aria-hidden="true" />
           <div className="relative mx-auto max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-light mb-3">
-              Dubai &amp; Across UAE
+              {t.cta.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold text-ivory leading-tight">
-              {title}
+              {heading}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-ivory/85 leading-relaxed">
-              {description}
+              {desc}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
@@ -42,7 +46,7 @@ export function CallToAction({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm sm:text-base font-semibold text-maroon-deep shadow-md hover:bg-gold-light transition-colors"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Book a Consultation</span>
+                <span>{t.cta.bookBtn}</span>
               </Link>
 
               <a
@@ -52,7 +56,7 @@ export function CallToAction({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1F7A4D] border border-gold/40 px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-[#19653F] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>WhatsApp Now</span>
+                <span>{t.cta.whatsappBtn}</span>
               </a>
 
               <a
@@ -60,7 +64,9 @@ export function CallToAction({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-gold/55 bg-maroon-deep/50 px-6 py-3.5 text-sm sm:text-base font-semibold text-ivory hover:bg-maroon transition-colors"
               >
                 <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>Call {siteConfig.contact.phone.display}</span>
+                <span>
+                  {t.cta.callPrefix} {siteConfig.contact.phone.display}
+                </span>
               </a>
             </div>
           </div>

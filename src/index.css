@@ -13,9 +13,9 @@
   --color-charcoal: #292321;
   --color-charcoal-muted: #5A4E4A;
 
-  --font-display: "Cinzel", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Cinzel", "Noto Serif Devanagari", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {

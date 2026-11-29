@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Sparkles, MapPin } from 'lucide-react';
 import heroTempleImg from '../assets/images/hero-temple.jpg';
-import { siteConfig } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
 
   const fadeUp = (delay: number) =>
     prefersReducedMotion
@@ -72,24 +75,27 @@ export function HeroSection() {
             className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-maroon-deep/70 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light mb-6"
           >
             <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>{siteConfig.brand.name} &bull; {siteConfig.brand.practitionerName}</span>
+            <span>{t.hero.badge}</span>
           </motion.div>
 
           <motion.h1
             {...fadeUp(0.14)}
-            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ivory leading-[1.12]"
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ivory leading-[1.15]"
           >
-            {siteConfig.brand.tagline}
+            {t.hero.heading}
           </motion.h1>
 
           <motion.p
             {...fadeUp(0.24)}
             className="mt-6 text-base sm:text-lg text-ivory/88 leading-relaxed max-w-2xl"
           >
-            Welcome to <strong className="font-semibold text-gold-light">{siteConfig.brand.name}</strong>.
-            Guided by <strong className="font-semibold text-gold-light">{siteConfig.brand.practitionerName}</strong>,
-            we bring authentic Vedic Astrology consultations, Kundali Milan, and traditional Hindu
-            Pooja &amp; religious ceremonies to families and businesses across Dubai and the UAE.
+            {t.hero.descriptionPrefix}{' '}
+            <strong className="font-semibold text-gold-light">{t.brand.name}</strong>{' '}
+            {t.hero.descriptionMiddle}{' '}
+            <strong className="font-semibold text-gold-light">
+              {t.brand.practitionerName}
+            </strong>
+            {t.hero.descriptionSuffix}
           </motion.p>
 
           <motion.div
@@ -100,7 +106,7 @@ export function HeroSection() {
               to="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm sm:text-base font-semibold text-maroon-deep shadow-lg shadow-black/25 hover:bg-gold-light transition-all duration-200 active:scale-[0.98]"
             >
-              <span>Book a Consultation</span>
+              <span>{t.hero.primaryCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
@@ -108,7 +114,7 @@ export function HeroSection() {
               to="/services"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 bg-maroon/50 backdrop-blur-sm px-7 py-3.5 text-sm sm:text-base font-semibold text-ivory hover:bg-maroon hover:border-gold transition-all duration-200"
             >
-              <span>Explore Our Services</span>
+              <span>{t.hero.secondaryCta}</span>
             </Link>
           </motion.div>
 
@@ -118,11 +124,11 @@ export function HeroSection() {
           >
             <div className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-              <span>Serving {siteConfig.contact.location.serviceArea}</span>
+              <span>
+                {t.hero.servingPrefix} {t.brand.serviceArea}
+              </span>
             </div>
-            <div className="text-gold-light/90">
-              Vedic Jyotish &bull; Kundali Milan &bull; Sacred Hindu Rituals
-            </div>
+            <div className="text-gold-light/90">{t.hero.disciplines}</div>
           </motion.div>
         </div>
       </div>

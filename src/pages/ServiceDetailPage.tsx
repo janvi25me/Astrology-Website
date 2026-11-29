@@ -11,19 +11,24 @@ import {
 import { PageTransition } from '../components/PageTransition';
 import { ServiceCard } from '../components/ServiceCard';
 import { CallToAction } from '../components/CallToAction';
-import { getServiceBySlug, servicesData } from '../data/services';
+import { getServiceBySlug, getLocalizedServices } from '../data/services';
 import { getPhoneHref, getWhatsAppHref, siteConfig } from '../config/siteConfig';
+import { useLanguage } from '../context/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import { usePageSEO } from '../utils/seo';
 
 export function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const service = slug ? getServiceBySlug(slug) : undefined;
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const service = slug ? getServiceBySlug(slug, lang) : undefined;
+  const localizedServices = getLocalizedServices(lang);
 
   usePageSEO({
-    title: service ? `${service.title} | ${siteConfig.brand.name}` : `Service Not Found | ${siteConfig.brand.name}`,
-    description: service
-      ? service.shortDescription
-      : 'Explore Vedic astrology and Hindu pooja services offered by JAHNAVI Astrology in Dubai, UAE.',
+    title: service
+      ? `${service.title} | ${t.brand.name}`
+      : `${t.serviceDetail.notFoundTitle} | ${t.brand.name}`,
+    description: service ? service.shortDescription : t.servicesPage.subtitle,
     path: service ? `/services/${service.slug}` : '/services',
   });
 
@@ -32,25 +37,22 @@ export function ServiceDetailPage() {
       <PageTransition>
         <section className="py-24 bg-ivory text-center px-4">
           <h1 className="font-serif text-4xl font-semibold text-maroon">
-            Service Not Found
+            {t.serviceDetail.notFoundTitle}
           </h1>
-          <p className="mt-3 text-charcoal-muted">
-            The requested service page could not be located. Please browse our full list
-            of services below.
-          </p>
+          <p className="mt-3 text-charcoal-muted">{t.serviceDetail.notFoundDesc}</p>
           <Link
             to="/services"
             className="mt-7 inline-flex items-center gap-2 rounded-full bg-maroon px-6 py-3 text-sm font-semibold text-ivory hover:bg-burgundy transition-colors"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Services</span>
+            <span>{t.serviceDetail.backToAll}</span>
           </Link>
         </section>
       </PageTransition>
     );
   }
 
-  const relatedServices = servicesData
+  const relatedServices = localizedServices
     .filter((item) => item.id !== service.id && item.category === service.category)
     .slice(0, 3);
 
@@ -64,13 +66,13 @@ export function ServiceDetailPage() {
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gold-light hover:text-ivory transition-colors mb-6"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Services</span>
+            <span>{t.serviceDetail.backToAll}</span>
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <span className="inline-block rounded-full border border-gold/45 bg-maroon-deep/70 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-                {service.category}
+                {service.categoryLabel}
               </span>
               <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-ivory leading-tight">
                 {service.title}
@@ -85,7 +87,7 @@ export function ServiceDetailPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-maroon-deep hover:bg-gold-light transition-colors"
                 >
                   <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                  <span>Book This Service</span>
+                  <span>{t.serviceDetail.bookThisService}</span>
                 </Link>
                 <a
                   href={getWhatsAppHref(
@@ -96,14 +98,16 @@ export function ServiceDetailPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#1F7A4D] border border-gold/40 px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#19653F] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Enquire on WhatsApp</span>
+                  <span>{t.serviceDetail.enquireWhatsapp}</span>
                 </a>
                 <a
                   href={getPhoneHref()}
                   className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-maroon-deep/45 px-5 py-3.5 text-sm font-semibold text-ivory hover:bg-maroon transition-colors"
                 >
                   <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>Call {siteConfig.contact.phone.display}</span>
+                  <span>
+                    {t.serviceDetail.callPrefix} {siteConfig.contact.phone.display}
+                  </span>
                 </a>
               </div>
             </div>
@@ -129,7 +133,7 @@ export function ServiceDetailPage() {
             <div className="lg:col-span-2 rounded-2xl bg-ivory-soft border border-gold/35 p-7 sm:p-8 shadow-sm">
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-maroon mb-5 flex items-center gap-2.5">
                 <Sparkles className="h-5 w-5 text-burgundy" aria-hidden="true" />
-                <span>What Is Included</span>
+                <span>{t.serviceDetail.whatIncluded}</span>
               </h2>
               <ul className="space-y-3.5">
                 {service.highlights.map((point) => (
@@ -145,7 +149,7 @@ export function ServiceDetailPage() {
 
               <div className="mt-8 pt-6 border-t border-gold/25">
                 <h3 className="font-serif text-xl font-semibold text-maroon mb-3">
-                  Ideal For
+                  {t.serviceDetail.idealFor}
                 </h3>
                 <ul className="space-y-2 text-sm sm:text-base text-charcoal-muted">
                   {service.idealFor.map((item) => (
@@ -163,7 +167,7 @@ export function ServiceDetailPage() {
               <div className="rounded-2xl bg-ivory-warm/75 border border-gold/40 p-6 shadow-sm">
                 <h3 className="font-serif text-xl font-semibold text-maroon flex items-center gap-2 mb-3">
                   <Info className="h-5 w-5 text-burgundy" aria-hidden="true" />
-                  <span>Preparation Guidance</span>
+                  <span>{t.serviceDetail.prepGuidance}</span>
                 </h3>
                 <p className="text-sm text-charcoal-muted leading-relaxed">
                   {service.preparationNote}
@@ -172,24 +176,23 @@ export function ServiceDetailPage() {
 
               <div className="rounded-2xl bg-maroon-deep text-ivory border border-gold/45 p-6 shadow-md space-y-4">
                 <h3 className="font-serif text-2xl font-semibold text-gold-light">
-                  Schedule with {siteConfig.brand.practitionerName}
+                  {t.serviceDetail.scheduleWith}
                 </h3>
                 <p className="text-sm text-ivory/80 leading-relaxed">
-                  Available across Dubai and all Emirates in the UAE, as well as private
-                  online consultations.
+                  {t.serviceDetail.scheduleDesc}
                 </p>
                 <div className="space-y-2.5 pt-1">
                   <Link
                     to={`/contact?service=${encodeURIComponent(service.title)}`}
                     className="flex w-full items-center justify-center rounded-full bg-gold px-5 py-3 text-sm font-semibold text-maroon-deep hover:bg-gold-light transition-colors"
                   >
-                    Open Enquiry Form
+                    {t.serviceDetail.openForm}
                   </Link>
                   <a
                     href={getPhoneHref()}
                     className="flex w-full items-center justify-center rounded-full border border-gold/45 px-5 py-3 text-sm font-semibold text-ivory hover:bg-maroon transition-colors"
                   >
-                    Call {siteConfig.contact.phone.display}
+                    {t.serviceDetail.callPrefix} {siteConfig.contact.phone.display}
                   </a>
                 </div>
               </div>
@@ -203,7 +206,8 @@ export function ServiceDetailPage() {
         <section className="py-14 sm:py-16 bg-ivory-warm/45 border-t border-gold/25">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-3xl font-semibold text-maroon mb-8">
-              Related {service.category} Services
+              {t.serviceDetail.relatedTitlePrefix} {service.categoryLabel}{' '}
+              {t.serviceDetail.relatedTitleSuffix}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {relatedServices.map((rel, idx) => (

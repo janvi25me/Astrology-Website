@@ -50,8 +50,8 @@ export const siteConfig = {
      * Configurable business email (update when official mailbox is provisioned).
      */
     email: {
-      address: 'contact@jahnaviastrology.ae',
-      isPlaceholder: true,
+      address: 'janvijani39@gmail.com',
+      isPlaceholder: false,
     },
     location: {
       city: 'Dubai',

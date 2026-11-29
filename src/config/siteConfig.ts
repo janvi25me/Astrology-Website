@@ -38,13 +38,12 @@ export const siteConfig = {
     },
     /**
      * Secondary India (+91) contact number mentioned on Contact & Footer.
-     * Replace placeholder digits once confirmed.
      */
     indiaPhone: {
-      e164: '+91XXXXXXXXXX',
-      display: '+91 XXXXX XXXXX',
+      e164: '+919099099175',
+      display: '+91 9099099175',
       label: 'India Contact (+91)',
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     /**
      * Configurable business email (update when official mailbox is provisioned).

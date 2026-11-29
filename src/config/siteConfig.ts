@@ -25,7 +25,7 @@ export const siteConfig = {
 
   contact: {
     /**
-     * Replace placeholder digits once the confirmed UAE contact number is finalized.
+     * Primary UAE contact number used for all Call and WhatsApp buttons site-wide.
      * Keep `e164` in +971... format and `whatsappDigits` without the '+' sign.
      */
     phone: {
@@ -35,6 +35,16 @@ export const siteConfig = {
       whatsappPrefillMessage:
         'Namaste Rashmin Pandit ji, I would like to enquire about a consultation / pooja service with JAHNAVI Astrology in Dubai.',
       isPlaceholder: false,
+    },
+    /**
+     * Secondary India (+91) contact number mentioned on Contact & Footer.
+     * Replace placeholder digits once confirmed.
+     */
+    indiaPhone: {
+      e164: '+91XXXXXXXXXX',
+      display: '+91 XXXXX XXXXX',
+      label: 'India Contact (+91)',
+      isPlaceholder: true,
     },
     /**
      * Configurable business email (update when official mailbox is provisioned).
@@ -93,6 +103,10 @@ export const siteConfig = {
 
 export function getPhoneHref(): string {
   return `tel:${siteConfig.contact.phone.e164}`;
+}
+
+export function getIndiaPhoneHref(): string {
+  return `tel:${siteConfig.contact.indiaPhone.e164}`;
 }
 
 export function getWhatsAppHref(customMessage?: string): string {

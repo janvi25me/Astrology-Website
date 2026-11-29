@@ -22,7 +22,7 @@ export function FloatingContactButtons() {
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
         <span className="pointer-events-none absolute right-16 whitespace-nowrap rounded-lg bg-maroon-deep px-3 py-1.5 text-xs font-medium text-ivory opacity-0 shadow-md border border-gold/30 transition-opacity duration-200 group-hover:opacity-100">
-          WhatsApp Enquiry
+          WhatsApp {siteConfig.contact.phone.display}
         </span>
       </motion.a>
 

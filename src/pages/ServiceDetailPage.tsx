@@ -103,7 +103,7 @@ export function ServiceDetailPage() {
                   className="inline-flex items-center gap-2 rounded-full border border-gold/55 bg-maroon-deep/45 px-5 py-3.5 text-sm font-semibold text-ivory hover:bg-maroon transition-colors"
                 >
                   <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>Call</span>
+                  <span>Call {siteConfig.contact.phone.display}</span>
                 </a>
               </div>
             </div>

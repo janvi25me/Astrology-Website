@@ -65,7 +65,7 @@ export function Navbar() {
               className="hidden sm:inline-flex items-center gap-1.5 hover:text-gold transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              <span>WhatsApp</span>
+              <span>WhatsApp: {siteConfig.contact.phone.display}</span>
             </a>
             <a
               href={getEmailHref()}

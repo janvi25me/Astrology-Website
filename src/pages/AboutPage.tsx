@@ -166,7 +166,7 @@ export function AboutPage() {
                   className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-ivory-soft px-5 py-3 text-sm font-semibold text-maroon hover:bg-ivory-warm transition-colors"
                 >
                   <Phone className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                  <span>Call Now</span>
+                  <span>Call {siteConfig.contact.phone.display}</span>
                 </a>
               </div>
             </motion.div>

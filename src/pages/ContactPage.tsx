@@ -4,6 +4,7 @@ import { ContactForm } from '../components/ContactForm';
 import {
   siteConfig,
   getPhoneHref,
+  getIndiaPhoneHref,
   getWhatsAppHref,
   getEmailHref,
 } from '../config/siteConfig';
@@ -86,10 +87,26 @@ export function ContactPage() {
                     />
                     <div>
                       <p className="text-xs uppercase tracking-wider text-white/85 font-semibold">
-                        WhatsApp Consultation
+                        WhatsApp Consultation (UAE)
                       </p>
                       <p className="mt-0.5 text-base font-semibold text-white">
-                        Chat on WhatsApp &rarr;
+                        {siteConfig.contact.phone.display} &rarr;
+                      </p>
+                    </div>
+                  </a>
+
+                  {/* India Alternate Number (+91) */}
+                  <a
+                    href={getIndiaPhoneHref()}
+                    className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-maroon/50 p-4 hover:border-gold transition-colors"
+                  >
+                    <Phone className="h-5 w-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gold-light font-semibold">
+                        {siteConfig.contact.indiaPhone.label}
+                      </p>
+                      <p className="mt-0.5 text-base font-semibold text-ivory">
+                        {siteConfig.contact.indiaPhone.display}
                       </p>
                     </div>
                   </a>
@@ -131,17 +148,20 @@ export function ContactPage() {
                 </div>
               </div>
 
-              {/* Configurable Contact Note */}
+              {/* Consultation Note */}
               <div className="rounded-2xl border border-gold/35 bg-ivory-warm/70 p-5 text-xs sm:text-sm text-charcoal-muted flex items-start gap-3">
                 <Info className="h-5 w-5 text-burgundy shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed">
-                  <strong>Editable Contact Setup:</strong> Phone, WhatsApp, email, and
-                  Dubai/UAE location details are managed centrally in{' '}
-                  <code className="rounded bg-ivory px-1.5 py-0.5 text-maroon">
-                    src/config/siteConfig.ts
-                  </code>{' '}
-                  so updating to the confirmed UAE number updates the entire website at
-                  once.
+                  <strong>UAE &amp; Online Appointments:</strong> For fast scheduling, call
+                  or message on WhatsApp at{' '}
+                  <span className="font-semibold text-maroon">
+                    {siteConfig.contact.phone.display}
+                  </span>
+                  . Alternate India contact:{' '}
+                  <span className="font-semibold text-maroon">
+                    {siteConfig.contact.indiaPhone.display}
+                  </span>
+                  .
                 </p>
               </div>
             </div>

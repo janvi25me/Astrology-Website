@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
 import {
   siteConfig,
   getPhoneHref,
+  getIndiaPhoneHref,
   getWhatsAppHref,
   getEmailHref,
 } from '../config/siteConfig';
@@ -109,7 +110,16 @@ export function Footer() {
                   className="inline-flex items-start gap-2.5 text-ivory/85 hover:text-gold-light transition-colors"
                 >
                   <Phone className="h-4 w-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{siteConfig.contact.phone.display}</span>
+                  <span>UAE: {siteConfig.contact.phone.display}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getIndiaPhoneHref()}
+                  className="inline-flex items-start gap-2.5 text-ivory/85 hover:text-gold-light transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>India: {siteConfig.contact.indiaPhone.display}</span>
                 </a>
               </li>
               <li>
@@ -123,7 +133,7 @@ export function Footer() {
                     className="h-4 w-4 text-gold shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <span>WhatsApp Consultation</span>
+                  <span>WhatsApp: {siteConfig.contact.phone.display}</span>
                 </a>
               </li>
               <li>

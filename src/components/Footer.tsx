@@ -10,6 +10,7 @@ import {
 import { getLocalizedServices } from '../data/services';
 import { useLanguage } from '../context/LanguageContext';
 import { getTranslations } from '../i18n/translations';
+import footerSanctuaryImg from '../assets/images/contact-sanctuary.jpg';
 
 export function Footer() {
   const { lang } = useLanguage();
@@ -26,8 +27,20 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-maroon-deep text-ivory/85 border-t border-gold/30 pb-24 md:pb-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+    <footer className="relative overflow-hidden bg-maroon-deep text-ivory/85 border-t border-gold/30 pb-24 md:pb-10">
+      {/* Subtle Transparent Temple Background Image for Desktop & Mobile */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src={footerSanctuaryImg}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-center opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/88 via-maroon-deep/78 to-maroon-deep/94" />
+        <div className="bg-mandala-pattern absolute inset-0 opacity-15" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Summary */}
           <div className="space-y-4">

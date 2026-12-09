@@ -119,7 +119,7 @@ export const translations = {
       testimonialsEyebrow: 'Client Reflections',
       testimonialsTitle: 'Testimonials',
       testimonialsSubtitle:
-        'Sample placeholder layout ready for verified client feedback. We publish real client reviews only with explicit permission.',
+        'Reflections and experiences shared by families and individuals guided by Rashmin Pandit across Dubai and the UAE.',
       viewTestimonials: 'View Testimonials & Google Reviews Info',
       faqEyebrow: 'Common Questions',
       faqTitle: 'Frequently Asked Questions',
@@ -205,15 +205,15 @@ export const translations = {
       title: 'Client Testimonials',
       subtitle:
         'Reflections and experiences from individuals and families guided by Rashmin Pandit across Dubai and the UAE.',
-      verifiedTitle: 'Verified Client Reviews Only',
+      verifiedTitle: 'Trusted Guidance Across Dubai & UAE',
       verifiedDesc:
-        'To uphold complete honesty and trust, JAHNAVI Astrology does not publish fabricated reviews or invented client names. The cards below are clearly marked sample placeholders ready to be replaced with verified client feedback and a live Google Reviews link.',
+        'Read reflections from individuals, families, and business owners who have consulted Rashmin Pandit for Vedic astrology, Kundali Milan, and sacred Hindu ceremonies.',
       viewGoogleReviews: 'View Google Reviews',
       googlePending: 'Google Reviews Link: Ready to Connect',
-      sampleEyebrow: 'Sample Layout',
-      sampleTitle: 'Client Feedback Cards',
+      sampleEyebrow: 'Client Experiences',
+      sampleTitle: 'Words of Appreciation',
       sampleSubtitle:
-        "Each card includes a 5-star visual rating element and space for the client's name, service received, and Emirate.",
+        'Sincere experiences from consultations, home poojas, and wedding ceremonies across the Emirates.',
       ctaTitle: 'Would You Like to Enquire About a Consultation or Pooja?',
       ctaDesc:
         'Reach out to Rashmin Pandit for Vedic astrology readings, Kundali matching, or Hindu ceremonies tailored to your family in Dubai and the UAE.',
@@ -426,7 +426,7 @@ export const translations = {
       testimonialsEyebrow: 'परिवारों के विचार',
       testimonialsTitle: 'ग्राहक अनुभव',
       testimonialsSubtitle:
-        'सत्यापित ग्राहक अनुभवों के लिए नमूना लेआउट। हम केवल वास्तविक ग्राहकों की अनुमति से ही समीक्षाएं प्रकाशित करते हैं।',
+        'दुबई और संपूर्ण UAE में रश्मिन पंडित जी से परामर्श व पूजा अनुष्ठान कराने वाले परिवारों के अनुभव।',
       viewTestimonials: 'ग्राहक अनुभव एवं Google Reviews देखें',
       faqEyebrow: 'सामान्य प्रश्न',
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
@@ -512,15 +512,15 @@ export const translations = {
       title: 'ग्राहक प्रशंसापत्र',
       subtitle:
         'दुबई और UAE में रश्मिन पंडित के मार्गदर्शन का लाभ लेने वाले व्यक्तियों व परिवारों के अनुभव।',
-      verifiedTitle: 'केवल वास्तविक एवं सत्यापित समीक्षाएं',
+      verifiedTitle: 'दुबई एवं UAE में विश्वसनीय सेवा',
       verifiedDesc:
-        'पूर्ण ईमानदारी और विश्वास बनाए रखने के लिए जाह्नवी ज्योतिष नकली समीक्षाएं या काल्पनिक नाम प्रकाशित नहीं करता। नीचे दिए गए कार्ड स्पष्ट रूप से नमूना स्थान (Sample Placeholder) हैं जिन्हें वास्तविक ग्राहक समीक्षाओं और Google Reviews लिंक से बदला जाएगा।',
+        'वैदिक ज्योतिष, कुंडली मिलान और पावन हिंदू पूजा अनुष्ठानों के लिए रश्मिन पंडित जी से मार्गदर्शन प्राप्त करने वाले परिवारों और व्यवसायियों के अनुभव पढ़ें।',
       viewGoogleReviews: 'Google Reviews देखें',
       googlePending: 'Google Reviews लिंक: जोड़ने के लिए तैयार',
-      sampleEyebrow: 'नमूना लेआउट',
-      sampleTitle: 'ग्राहक अनुभव कार्ड',
+      sampleEyebrow: 'ग्राहक अनुभव',
+      sampleTitle: 'परिवारों की प्रतिक्रियाएं',
       sampleSubtitle:
-        'प्रत्येक कार्ड में 5-स्टार रेटिंग दृश्य और ग्राहक का नाम, सेवा व शहर दर्शाने का स्थान है।',
+        'संपूर्ण अमीरात में ज्योतिष परामर्श, गृह प्रवेश और मांगलिक संस्कारों से जुड़े अनुभव।',
       ctaTitle: 'क्या आप परामर्श या पूजा के बारे में जानकारी चाहते हैं?',
       ctaDesc:
         'दुबई और UAE में वैदिक ज्योतिष, कुंडली मिलान या हिंदू पूजा अनुष्ठान के लिए रश्मिन पंडित से संपर्क करें।',

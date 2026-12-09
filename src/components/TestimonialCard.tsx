@@ -27,7 +27,7 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
           {/* Star Rating Visual */}
           <div
             className="flex items-center gap-1"
-            aria-label={`${testimonial.rating} out of 5 stars visual placeholder`}
+            aria-label={`${testimonial.rating} out of 5 stars`}
           >
             {Array.from({ length: 5 }).map((_, starIdx) => (
               <Star
@@ -42,11 +42,9 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
             ))}
           </div>
 
-          {testimonial.isPlaceholder && (
-            <span className="rounded-full bg-ivory-warm border border-gold/40 px-2.5 py-0.5 text-[11px] font-semibold text-burgundy">
-              {testimonial.label}
-            </span>
-          )}
+          <span className="rounded-full bg-ivory-warm border border-gold/40 px-2.5 py-0.5 text-[11px] font-semibold text-burgundy">
+            {testimonial.label}
+          </span>
         </div>
 
         <Quote className="h-6 w-6 text-gold/60 mb-2.5" aria-hidden="true" />

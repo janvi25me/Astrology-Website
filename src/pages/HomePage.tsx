@@ -332,7 +332,7 @@ export function HomePage() {
                 <div className="rounded-t-[120px] rounded-b-2xl overflow-hidden aspect-[4/3]">
                   <img
                     src={gruhPraveshImg}
-                    alt="Traditional Hindu Grah Pravesh doorway with mango leaf toran, brass kalash, and diyas"
+                    alt="Traditional Hindu Gruh Pravesh doorway with mango leaf toran, brass kalash, and diyas"
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />

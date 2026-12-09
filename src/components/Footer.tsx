@@ -97,7 +97,9 @@ export function Footer() {
               {t.footer.servicesTitle}
             </h3>
             <ul className="space-y-2 text-sm">
-              {localizedServices.slice(0, 6).map((service) => (
+              {localizedServices
+                .filter((service) => service.featured)
+                .map((service) => (
                 <li key={service.id}>
                   <Link
                     to={`/services/${service.slug}`}

@@ -53,7 +53,7 @@ export const translations = {
       featuredTitle: 'Featured Services',
       featuredSubtitle:
         'Thoughtful Vedic astrology counsel and traditional Hindu religious ceremonies performed with authenticity across Dubai and the UAE.',
-      viewAllServices: 'View All 10 Services',
+      viewAllServices: 'View All 12 Services',
       whyEyebrow: 'Our Commitment',
       whyTitle: 'Why Choose JAHNAVI Astrology',
       whySubtitle:
@@ -286,7 +286,7 @@ export const translations = {
       socialNote: 'Social profile links can be added in central site configuration.',
       navigationTitle: 'Navigation',
       servicesTitle: 'Sacred Services',
-      viewAll: 'View All 10 Services →',
+      viewAll: 'View All 12 Services →',
       contactTitle: 'Contact & Enquiries',
       uaePrefix: 'UAE:',
       indiaPrefix: 'India:',
@@ -360,7 +360,7 @@ export const translations = {
       featuredTitle: 'प्रमुख सेवाएं',
       featuredSubtitle:
         'दुबई और संपूर्ण UAE में प्रामाणिकता के साथ वैदिक ज्योतिष परामर्श और पारंपरिक हिंदू धार्मिक अनुष्ठान।',
-      viewAllServices: 'सभी 10 सेवाएं देखें',
+      viewAllServices: 'सभी 12 सेवाएं देखें',
       whyEyebrow: 'हमारी प्रतिबद्धता',
       whyTitle: 'जाह्नवी ज्योतिष क्यों चुनें',
       whySubtitle:
@@ -593,7 +593,7 @@ export const translations = {
       socialNote: 'सोशल मीडिया लिंक मुख्य साइट कॉन्फ़िगरेशन में जोड़े जा सकते हैं।',
       navigationTitle: 'नेविगेशन',
       servicesTitle: 'पावन सेवाएं',
-      viewAll: 'सभी 10 सेवाएं देखें →',
+      viewAll: 'सभी 12 सेवाएं देखें →',
       contactTitle: 'संपर्क एवं पूछताछ',
       uaePrefix: 'UAE:',
       indiaPrefix: 'भारत:',

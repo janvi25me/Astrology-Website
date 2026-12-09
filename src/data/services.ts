@@ -9,6 +9,8 @@ import navChandiYagyaImg from '../assets/images/service-nav-chandi-yagya.jpg';
 import gruhPraveshImg from '../assets/images/service-gruh-pravesh.jpg';
 import vastuPujaImg from '../assets/images/service-vastu-puja.jpg';
 import officePoojaImg from '../assets/images/service-office-pooja.jpg';
+import carPoojaImg from '../assets/images/service-car-pooja.jpg';
+import durgaPoojaImg from '../assets/images/service-durga-pooja.jpg';
 
 export type ServiceCategory = 'Astrology & Guidance' | 'Pooja & Ceremonies';
 
@@ -52,14 +54,14 @@ const servicesBase: ServiceBase[] = [
     image: vedicAstrologyImg,
     featured: true,
     en: {
-      title: 'Vedic Astrology Consultation',
+      title: 'Vedic Astrology & Kundli Prediction',
       categoryLabel: 'Astrology & Guidance',
       shortDescription:
-        'In-depth Janma Kundali analysis, planetary dasha insights, and practical Vedic remedies for life’s important decisions.',
+        'In-depth Janma Kundali analysis, Kundli prediction, planetary dasha insights, and practical Vedic remedies for life’s decisions.',
       fullDescription:
-        'A personal Vedic Astrology consultation with Rashmin Pandit examines your birth chart (Janma Kundali), planetary placements, Nakshatra alignments, and ongoing Dasha periods through classical Jyotish principles. Whether you are navigating career transitions, family milestones, or personal clarity in Dubai and the UAE, sessions offer calm, thoughtful guidance rooted in authentic scripture.',
+        'A personal Vedic Astrology & Kundli Prediction consultation with Rashmin Pandit examines your birth chart (Janma Kundali), planetary placements, Nakshatra alignments, and ongoing Dasha periods through classical Jyotish principles. Whether you are navigating career transitions, family milestones, or personal clarity in Dubai and the UAE, sessions offer calm, thoughtful guidance rooted in authentic scripture.',
       highlights: [
-        'Detailed Janma Kundali & planetary transit (Gochar) review',
+        'Detailed Janma Kundali prediction & planetary transit (Gochar) review',
         'Mahadasha and Antardasha period analysis for upcoming phases',
         'Muhurat guidance for auspicious personal and family beginnings',
         'Traditional, accessible spiritual remedies tailored to your chart',
@@ -75,14 +77,14 @@ const servicesBase: ServiceBase[] = [
         'Traditional Vedic Kundali birth chart scroll with brass astrolabe, rudraksha beads, and glowing diya',
     },
     hi: {
-      title: 'वैदिक ज्योतिष परामर्श',
+      title: 'वैदिक ज्योतिष एवं कुंडली भविष्यफल',
       categoryLabel: 'ज्योतिष एवं मार्गदर्शन',
       shortDescription:
-        'जीवन के महत्वपूर्ण निर्णयों हेतु गहन जन्म कुंडली विश्लेषण, ग्रह दशा विवेचन एवं सरल वैदिक उपाय।',
+        'जीवन के महत्वपूर्ण निर्णयों हेतु गहन जन्म कुंडली विश्लेषण, भविष्यफल, ग्रह दशा विवेचन एवं सरल वैदिक उपाय।',
       fullDescription:
-        'रश्मिन पंडित जी के साथ व्यक्तिगत वैदिक ज्योतिष परामर्श में आपकी जन्म कुंडली, ग्रह स्थिति, नक्षत्र और वर्तमान महादशा-अंतर्दशा का शास्त्रीय ज्योतिष सिद्धांतों के अनुसार गहन अध्ययन किया जाता है। दुबई और UAE में करियर, परिवार या व्यक्तिगत जीवन से जुड़े निर्णयों के लिए यह सत्र शांत व सटीक मार्गदर्शन प्रदान करता है।',
+        'रश्मिन पंडित जी के साथ व्यक्तिगत वैदिक ज्योतिष एवं कुंडली परामर्श में आपकी जन्म कुंडली, ग्रह स्थिति, नक्षत्र और वर्तमान महादशा-अंतर्दशा का शास्त्रीय ज्योतिष सिद्धांतों के अनुसार गहन अध्ययन किया जाता है। दुबई और UAE में करियर, परिवार या व्यक्तिगत जीवन से जुड़े निर्णयों के लिए यह सत्र शांत व सटीक मार्गदर्शन प्रदान करता है।',
       highlights: [
-        'विस्तृत जन्म कुंडली एवं ग्रह गोचर विश्लेषण',
+        'विस्तृत जन्म कुंडली भविष्यफल एवं ग्रह गोचर विश्लेषण',
         'आगामी समय हेतु महादशा और अंतर्दशा का मूल्यांकन',
         'शुभ कार्यों व नई शुरुआत के लिए पंचांग मुहूर्त मार्गदर्शन',
         'कुंडली के अनुसार सरल, पारंपरिक और व्यावहारिक वैदिक उपाय',
@@ -256,7 +258,7 @@ const servicesBase: ServiceBase[] = [
     slug: 'marriage-functions-wedding-ceremonies',
     category: 'Pooja & Ceremonies',
     image: marriageCeremoniesImg,
-    featured: true,
+    featured: false,
     en: {
       title: 'Marriage Functions & Wedding Ceremonies',
       categoryLabel: 'Pooja & Ceremonies',
@@ -307,17 +309,17 @@ const servicesBase: ServiceBase[] = [
     slug: 'ganesh-puja',
     category: 'Pooja & Ceremonies',
     image: ganeshPujaImg,
-    featured: false,
+    featured: true,
     en: {
-      title: 'Ganpati Pooja',
+      title: 'Ganesh Pooja',
       categoryLabel: 'Pooja & Ceremonies',
       shortDescription:
-        'Auspicious invocation of Lord Ganesha to remove obstacles and bless new ventures, festivals, and family occasions.',
+        'Auspicious invocation of Lord Ganesha (Ganpati) to remove obstacles and bless new ventures, festivals, and family occasions.',
       fullDescription:
-        'Lord Ganesha is revered as Vighnaharta—the remover of obstacles—and is worshipped at the outset of every sacred undertaking. Whether for Ganesh Chaturthi, a new business launch, vehicle blessing, or household peace, Rashmin Pandit performs authentic Ganpati Pooja with traditional Sankalpa, Atharvashirsha recitation, and Aarti.',
+        'Lord Ganesha is revered as Vighnaharta—the remover of obstacles—and is worshipped at the outset of every sacred undertaking. Whether for Ganesh Chaturthi, a new business launch, vehicle blessing, or household peace, Rashmin Pandit performs authentic Ganesh Pooja with traditional Sankalpa, Atharvashirsha recitation, and Aarti.',
       highlights: [
         'Traditional Sankalpa, Shodashopachara Puja & Sankatnashan stotras',
-        'Ganapati Atharvashirsha chanting and sacred Havan option',
+        'Ganpati Atharvashirsha chanting and sacred Havan option',
         'Ideal for new offices, Diwali/Ganesh Chaturthi, and family beginnings',
       ],
       idealFor: [
@@ -330,7 +332,7 @@ const servicesBase: ServiceBase[] = [
         'Antique brass Lord Ganesha murti surrounded by orange marigold garlands, hibiscus, modak, and glowing diyas',
     },
     hi: {
-      title: 'गणपति पूजा (गणेश पूजा)',
+      title: 'गणेश पूजा',
       categoryLabel: 'पूजा एवं अनुष्ठान',
       shortDescription:
         'विघ्नों के निवारण तथा नए कार्य, त्योहार व पारिवारिक शुभ अवसरों के आशीर्वाद हेतु श्री गणेश पूजा।',
@@ -349,6 +351,104 @@ const servicesBase: ServiceBase[] = [
         'निवास, कार्यालय या सामुदायिक स्थल पर आवश्यकतानुसार पूजा सामग्री सूची के साथ आयोजन संभव।',
       imageAlt:
         'गेंदे के फूलों, गुड़हल, मोदक और दीपकों से सुसज्जित पीतल की श्री गणेश प्रतिमा',
+    },
+  },
+  {
+    id: 'car-pooja',
+    slug: 'car-pooja',
+    category: 'Pooja & Ceremonies',
+    image: carPoojaImg,
+    featured: false,
+    en: {
+      title: 'Car Pooja',
+      categoryLabel: 'Pooja & Ceremonies',
+      shortDescription:
+        'Traditional Vahan Pooja for your new car or family vehicle in Dubai, invoking safe journeys and Lord Ganesha’s protection.',
+      fullDescription:
+        'Bringing home a new car or family vehicle is an exciting occasion. Rashmin Pandit conducts authentic Car Pooja (Vahan Pooja) at your residence, showroom handover, or nearby parking area in Dubai and the UAE—performing Ganpati invocation, Kalash blessings, Swastika/Tilak, coconut and marigold garland rituals for safe, peaceful travels.',
+      highlights: [
+        'Auspicious Muhurat selection for vehicle delivery or first drive',
+        'Ganpati Smaran, Vahan Raksha mantras, Tilak & floral garland blessing',
+        'Convenient at-home or showroom parking setup across Dubai & UAE',
+      ],
+      idealFor: [
+        'New personal cars, family SUVs, and company vehicles in the UAE',
+        'Blessing your vehicle on Dussehra, Ganesh Chaturthi, or delivery day',
+      ],
+      preparationNote:
+        'Let us know your delivery date and residence/showroom location along with a quick Samagri check.',
+      imageAlt:
+        'Dark maroon sedan decorated with marigold garland, vermilion tilak, and brass puja thali for Car Pooja',
+    },
+    hi: {
+      title: 'कार पूजा (वाहन पूजा)',
+      categoryLabel: 'पूजा एवं अनुष्ठान',
+      shortDescription:
+        'दुबई में आपकी नई कार या वाहन के सुरक्षित सफर व मंगलमय यात्रा हेतु पारंपरिक वाहन पूजा।',
+      fullDescription:
+        'नया वाहन घर लाना परिवार के लिए अत्यंत हर्ष का अवसर होता है। रश्मिन पंडित दुबई व UAE में आपके निवास, पार्किंग या शोरूम डिलीवरी के समय शुभ मुहूर्त में गणेश वंदना, तिलक, पुष्प माला, नारियल और वाहन रक्षा मंत्रों के साथ पारंपरिक कार पूजा संपन्न कराते हैं।',
+      highlights: [
+        'वाहन डिलीवरी और पहली यात्रा के लिए शुभ मुहूर्त चयन',
+        'गणपति स्मरण, वाहन रक्षा मंत्र, तिलक और पुष्प अर्पण विधि',
+        'दुबई व UAE में घर या शोरूम पार्किंग में सहज आयोजन',
+      ],
+      idealFor: [
+        'UAE में नई कार, पारिवारिक वाहन या व्यावसायिक वाहन लेने पर',
+        'दशहरा, धनतेरस या डिलीवरी के शुभ दिन वाहन पूजन हेतु',
+      ],
+      preparationNote:
+        'कृपया डिलीवरी की तिथि व स्थान साझा करें ताकि आवश्यक सामग्री की जानकारी दी जा सके।',
+      imageAlt:
+        'गेंदे की माला, तिलक और पूजा थाली के साथ सजा नया वाहन कार पूजा के लिए',
+    },
+  },
+  {
+    id: 'durga-pooja',
+    slug: 'durga-pooja',
+    category: 'Pooja & Ceremonies',
+    image: durgaPoojaImg,
+    featured: false,
+    en: {
+      title: 'Durga Pooja',
+      categoryLabel: 'Pooja & Ceremonies',
+      shortDescription:
+        'Devotional worship of Maa Durga with Durga Saptashati / Devi Stotra recitation, Kalash Sthapana, and Aarti for strength and peace.',
+      fullDescription:
+        'Durga Pooja honors Maa Bhagwati as the source of divine strength, protection, and harmony within the household. Performed during Navratri, Fridays, Ashtami, or family milestones in Dubai and the UAE, Rashmin Pandit leads the ritual with Kalash Sthapana, Devi Avahan, Durga Saptashati or Argala Stotram chanting, Bhog offering, and Aarti.',
+      highlights: [
+        'Kalash Sthapana, Devi Avahan & Shodashopachara Maa Durga Pooja',
+        'Durga Saptashati / Devi Kavach & Argala Stotram recitation',
+        'Pushpanjali, Kumkum Archana, Bhog & Purnahuti Aarti',
+      ],
+      idealFor: [
+        'Navratri celebrations, Ashtami/Navami pujas, and home blessings in the UAE',
+        'Families praying for inner strength, health, and household harmony',
+      ],
+      preparationNote:
+        'A clear list of flowers, red chunri, fruits, and puja samagri is provided in advance.',
+      imageAlt:
+        'Antique brass Maa Durga murti adorned with hibiscus and marigold garlands, copper kalash, and glowing diyas',
+    },
+    hi: {
+      title: 'दुर्गा पूजा',
+      categoryLabel: 'पूजा एवं अनुष्ठान',
+      shortDescription:
+        'शक्ति, रक्षा और पारिवारिक शांति हेतु कलश स्थापना, दुर्गा स्तोत्र पाठ व आरती सहित पावन माँ दुर्गा पूजा।',
+      fullDescription:
+        'माँ दुर्गा की आराधना घर में सकारात्मक शक्ति, सुरक्षा और सुख-शांति का संचार करती है। नवरात्रि, अष्टमी, शुक्रवार या किसी विशेष पारिवारिक अवसर पर रश्मिन पंडित दुबई व UAE में कलश स्थापना, देवी आह्वान, दुर्गा सप्तशती/कवच पाठ, भोग एवं आरती के साथ विधिपूर्वक दुर्गा पूजा कराते हैं।',
+      highlights: [
+        'कलश स्थापना, देवी आह्वान और षोडशोपचार माँ दुर्गा पूजन',
+        'दुर्गा सप्तशती, देवी कवच व अर्गला स्तोत्र का पाठ',
+        'पुष्पांजलि, कुमकुम अर्चना, भोग एवं भव्य आरती',
+      ],
+      idealFor: [
+        'नवरात्रि, अष्टमी/नवमी पूजा एवं पारिवारिक मंगल कामना हेतु',
+        'स्वास्थ्य, साहस और घर की शांति हेतु माँ भगवती की आराधना',
+      ],
+      preparationNote:
+        'पूजा से पूर्व लाल चुनरी, पुष्प, फल और आवश्यक सामग्री की स्पष्ट सूची दी जाती है।',
+      imageAlt:
+        'गुड़हल व गेंदे के फूलों, तांबे के कलश और दीपकों से सुसज्जित माँ दुर्गा की प्रतिमा',
     },
   },
   {
@@ -409,15 +509,15 @@ const servicesBase: ServiceBase[] = [
     image: gruhPraveshImg,
     featured: true,
     en: {
-      title: 'Grah Pravesh Puja',
+      title: 'Gruh Pravesh Puja',
       categoryLabel: 'Pooja & Ceremonies',
       shortDescription:
         'Traditional Hindu housewarming ceremony to purify and bless your new villa or apartment in Dubai with positive energy.',
       fullDescription:
-        'Stepping into a new home is one of life’s most cherished milestones. Rashmin Pandit conducts complete Grah Pravesh ceremonies—including Dwar Puja, Kalash Sthapana, Navagraha Shanti, and sacred Havan—welcoming prosperity, peace, and harmony into apartments and villas across Dubai and the UAE.',
+        'Stepping into a new home is one of life’s most cherished milestones. Rashmin Pandit conducts complete Gruh Pravesh ceremonies—including Dwar Puja, Kalash Sthapana, Navagraha Shanti, and sacred Havan—welcoming prosperity, peace, and harmony into apartments and villas across Dubai and the UAE.',
       highlights: [
-        'Auspicious Grah Pravesh Muhurat selection based on Panchang',
-        'Dwar Puja (threshold worship), Kalash Sthapana & Ganpati Pooja',
+        'Auspicious Gruh Pravesh Muhurat selection based on Panchang',
+        'Dwar Puja (threshold worship), Kalash Sthapana & Ganesh Pooja',
         'Vastu & Navagraha Shanti with Havan (or smokeless alternative where required by building rules)',
         'Warm family guidance for boiling milk and first-entry traditions',
       ],
@@ -514,10 +614,10 @@ const servicesBase: ServiceBase[] = [
       shortDescription:
         'Auspicious workplace, shop, and corporate opening ceremony invoking clarity, harmony, and steady prosperity.',
       fullDescription:
-        'Starting a new office, clinic, showroom, or commercial venture in Dubai is a meaningful milestone. Rashmin Pandit conducts dignified Office Pooja ceremonies—featuring Ganpati Sthapana, Kalash Puja, Lakshmi-Kubera invocation, and Vastu Shanti—scheduled at a favorable Shubh Muhurat and adapted cleanly to commercial building guidelines.',
+        'Starting a new office, clinic, showroom, or commercial venture in Dubai is a meaningful milestone. Rashmin Pandit conducts dignified Office Pooja ceremonies—featuring Ganesh Sthapana, Kalash Puja, Lakshmi-Kubera invocation, and Vastu Shanti—scheduled at a favorable Shubh Muhurat and adapted cleanly to commercial building guidelines.',
       highlights: [
         'Shubh Muhurat selection for office opening, handover, or expansion',
-        'Ganpati Puja, Kalash Sthapana, Navagraha & Lakshmi-Kubera blessings',
+        'Ganesh Pooja, Kalash Sthapana, Navagraha & Lakshmi-Kubera blessings',
         'Building-friendly, smoke-free ceremonial arrangements for UAE commercial towers',
         'Warm guidance for business owners, partners, and team members',
       ],
@@ -539,7 +639,7 @@ const servicesBase: ServiceBase[] = [
         'दुबई में नया कार्यालय, शोरूम, क्लिनिक या व्यापार आरंभ करना एक महत्वपूर्ण उपलब्धि है। रश्मिन पंडित जी शुभ मुहूर्त में गणपति स्थापना, कलश पूजन, लक्ष्मी-कुबेर आराधना व वास्तु शांति सहित गरिमामयी ऑफिस पूजा संपन्न कराते हैं—जो कमर्शियल बिल्डिंग नियमों के पूर्ण अनुकूल होती है।',
       highlights: [
         'कार्यालय उद्घाटन, हैंडओवर या विस्तार हेतु शुभ मुहूर्त चयन',
-        'गणपति पूजा, कलश स्थापना, नवग्रह एवं लक्ष्मी-कुबेर आशीर्वाद',
+        'गणेश पूजा, कलश स्थापना, नवग्रह एवं लक्ष्मी-कुबेर आशीर्वाद',
         'UAE के कमर्शियल टावरों के अनुकूल धूम्ररहित (Smoke-free) पूजा व्यवस्था',
         'व्यापार स्वामियों, साझेदारों व टीम के सदस्यों की सहभागिता सहित विधि',
       ],

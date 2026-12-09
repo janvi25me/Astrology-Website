@@ -7,7 +7,14 @@ import { getLocalizedServices } from '../data/services';
 import { useLanguage } from '../context/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 
-const showcaseIds = ['vedic-astrology', 'ganesh-puja', 'gruh-pravesh', 'office-pooja'];
+const showcaseIds = [
+  'vedic-astrology',
+  'ganesh-puja',
+  'gruh-pravesh',
+  'office-pooja',
+  'car-pooja',
+  'durga-pooja',
+];
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
